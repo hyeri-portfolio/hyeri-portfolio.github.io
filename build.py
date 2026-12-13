@@ -199,6 +199,17 @@ def topbar(left: str, center: str, right: str) -> str:
     return f'<header class="topbar">{left}<span>{center}</span>{right}</header>'
 
 
+def nav(c: dict, profile_href: str, contact_href: str = "#contact", current: str = "") -> str:
+    """Right side of the top bar: a Profile link and a solid Contact button."""
+    h = c["header"]
+    here = ' aria-current="page"' if current == "profile" else ""
+    return (
+        f'<nav class="topbar__nav" aria-label="Site"><a class="topbar__link" href="{e(profile_href)}"{here}>'
+        f'{e(h.get("profile", "Profile"))}</a>'
+        f'<a class="btn-cta" href="{e(h.get("rightUrl", contact_href))}">{e(h["right"])}{ARROW}</a></nav>'
+    )
+
+
 def contact(c: dict) -> str:
     links = "".join(
         f'<li><a href="{e(l["url"])}" target="_blank" rel="noopener">{e(l["label"])}</a></li>'
@@ -275,11 +286,7 @@ def build_home(c: dict, css: str) -> str:
     site, prefix = c["site"], ""
     projects = {p["slug"]: p for p in c["projects"]}
     h = c["header"]
-    bar = topbar(
-        f'<span>{e(h["left"])}</span>',
-        e(h["center"]),
-        f'<a href="{e(h.get("rightUrl", "#contact"))}">{e(h["right"])}</a>',
-    )
+    bar = topbar(f'<span>{e(h["left"])}</span>', e(h["center"]), nav(c, "profile/"))
     sub_lines = c["hero"]["subtitle"]
     sub = "<br>".join(f"<span data-line>{e(s)}</span>" for s in sub_lines)
     hero = (
@@ -321,11 +328,8 @@ def build_project(c: dict, idx: int, css: str) -> str:
     p = c["projects"][idx]
     total = len(c["projects"])
     h = c["header"]
-    bar = topbar(
-        f'<a href="{prefix}">{e(c["hero"]["name"])}</a>',
-        f"{idx + 1:02d}/{total:02d}",
-        f'<a href="{e(h.get("rightUrl", "#contact"))}">{e(h["right"])}</a>',
-    )
+    bar = topbar(f'<a href="{prefix}">{e(c["hero"]["name"])}</a>', f"{idx + 1:02d}/{total:02d}",
+                 nav(c, f"{prefix}profile/"))
     h_item = p.get("hero") or p["cover"]
     ratio = h_item.get("ratio")
     natural = ratio == "natural"
@@ -393,12 +397,97 @@ def build_project(c: dict, idx: int, css: str) -> str:
     )
 
 
+def build_profile(c: dict, css: str) -> str:
+    """profile/: the CV in the site's own type and cards."""
+    site, prefix = c["site"], "../"
+    pf = c["profile"]
+    name = c["hero"]["name"]
+    bar = topbar(f'<a href="{prefix}">{e(name)}</a>', e(c["header"]["center"]), nav(c, "./", current="profile"))
+    titles = {p["slug"]: p["title"] for p in c["projects"]}
+
+    role = " + ".join(f"<span>({e(r.strip())})</span>" for r in pf["role"].split("+"))
+    based = dict(pf.get("facts", [])).get("Based in", "")
+    intro = (
+        f'<section class="pf-intro is-intro"><p class="pf-eyebrow"><span>({e(pf.get("title", "Profile"))})</span>'
+        f'<span>{e(based)}</span></p><h1 class="pf-name">{e(name)}</h1><p class="pf-role">{role}</p></section>'
+    )
+
+    facts = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in pf.get("facts", []))
+    summary = (
+        f'<section class="p-info pf-summary"><div class="overview" data-reveal><p class="overview__label">Summary</p>'
+        f'<p class="overview__text words">{words(pf["summary"])}</p></div>'
+        f'<div class="meta" data-reveal><dl>{facts}</dl>'
+        f'<a class="meta__back u-line" href="{prefix}">↳ Selected work</a></div></section>'
+    )
+
+    stats = "".join(
+        f'<div class="pf-stat" data-reveal style="--d:{i * 0.08:.2f}s"><p class="pf-stat__note">{e(st.get("note", ""))}</p>'
+        f'<p class="pf-stat__value">{e(st["value"])}</p><p class="pf-stat__label">{e(st["label"])}</p></div>'
+        for i, st in enumerate(pf.get("stats", []))
+    )
+    stats = f'<section class="pf-stats" aria-label="Highlights">{stats}</section>' if stats else ""
+
+    ex = pf["experience"]
+    items = ""
+    for i, it in enumerate(ex["items"]):
+        points = "".join(f"<li>{e(x)}</li>" for x in it.get("points", []))
+        links = "".join(
+            f'<a class="pill pill--link" href="{prefix}projects/{e(l["slug"])}/">'
+            f'{e(l.get("label") or titles.get(l["slug"], l["slug"]))}{ARROW}</a>'
+            for l in it.get("links", []) if l["slug"] in titles
+        )
+        links = f'<div class="chapter__links">{links}</div>' if links else ""
+        items += (
+            f'<article class="pf-job" data-reveal><header class="pf-job__head">'
+            f'<p class="pf-job__kind"><span>{i + 1:02d}</span>{e(it["kind"])}</p>'
+            f'<p class="pf-job__period">{e(it["period"])}</p>'
+            f'<h3 class="pf-job__title">{e(it["title"])}</h3></header>'
+            f'<ul class="pf-job__points">{points}</ul>{links}</article>'
+        )
+    experience = (
+        f'<section class="chapter pf-exp" aria-labelledby="pf-exp"><div class="chapter__text" data-reveal>'
+        f'<p class="chapter__eyebrow">Experience</p>'
+        f'<h2 class="pf-exp__company" id="pf-exp">{e(ex["company"])}</h2>'
+        f'<p class="pf-exp__role">{e(ex["role"])}</p>'
+        f'<p class="chapter__role">{e(ex["period"])}<br>{e(ex.get("place", ""))}</p>'
+        f'<p class="pf-exp__about">{e(ex.get("about", ""))}</p></div>'
+        f'<div class="pf-jobs">{items}</div></section>'
+    )
+
+    def tags(xs):
+        return "".join(f'<li class="pill pf-tag">{e(x)}</li>' for x in xs)
+
+    awards = "".join(
+        f'<li><p class="pf-row__title">{e(a["title"])}</p><p class="pf-row__org">{e(a["org"])}</p>'
+        f'<p class="pf-row__date">{e(a["date"])}</p></li>' for a in pf.get("awards", [])
+    )
+    edu = "".join(
+        f'<li><p class="pf-row__title">{e(a["title"])}</p><p class="pf-row__org">{e(a["detail"])}</p>'
+        f'<p class="pf-row__date">{e(a["date"])}</p></li>' for a in pf.get("education", [])
+    )
+    langs = "".join(f'<li><span>{e(k)}</span><span>{e(v)}</span></li>' for k, v in pf.get("languages", []))
+    caps = (
+        f'<section class="pf-caps" aria-label="Skills, awards and education">'
+        f'<div class="pf-card pf-card--half" data-reveal><h2 class="pf-card__label">Skills</h2><ul class="pf-tags">{tags(pf.get("skills", []))}</ul></div>'
+        f'<div class="pf-card pf-card--half" data-reveal><h2 class="pf-card__label">Software</h2><ul class="pf-tags">{tags(pf.get("software", []))}</ul></div>'
+        f'<div class="pf-card pf-card--half" data-reveal><h2 class="pf-card__label">Awards</h2><ul class="pf-rows">{awards}</ul></div>'
+        f'<div class="pf-card" data-reveal><h2 class="pf-card__label">Education</h2><ul class="pf-rows">{edu}</ul></div>'
+        f'<div class="pf-card" data-reveal><h2 class="pf-card__label">Languages</h2><ul class="pf-langs">{langs}</ul></div>'
+        f'</section>'
+    )
+    body = f'{bar}<main class="pf">{intro}{summary}{stats}<div class="chapters">{experience}</div>{caps}</main>{contact(c["contact"])}'
+    return document(
+        title=f'{pf.get("title", "Profile")} — {name}', description=pf["summary"][:160], accent=site["accent"],
+        body=body, prefix=prefix, site=site, css=css, path="profile/", page="profile",
+    )
+
+
 def build_404(c: dict, css: str) -> str:
     site = c["site"]
     # GitHub Pages serves 404.html from any depth, so use absolute-from-site links via <base>-free root URL
     home = site.get("url") or "/"
-    h = c["header"]
-    bar = topbar(f'<a href="{e(home)}">{e(c["hero"]["name"])}</a>', "404", f'<span>{e(h["right"])}</span>')
+    bar = topbar(f'<a href="{e(home)}">{e(c["hero"]["name"])}</a>', "404",
+                 nav(c, home.rstrip("/") + "/profile/", home.rstrip("/") + "/#contact"))
     body = (
         f'{bar}<main class="notfound"><h1>This page wandered off.</h1>'
         f'<a class="u-line" href="{e(home)}">↳ Back to the portfolio</a></main>'
@@ -431,10 +520,13 @@ def main():
         out = DIST / "projects" / p["slug"] / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(build_project(content, i, css), encoding="utf-8")
+    if content.get("profile"):
+        (DIST / "profile").mkdir(exist_ok=True)
+        (DIST / "profile" / "index.html").write_text(build_profile(content, css), encoding="utf-8")
     (DIST / "404.html").write_text(build_404(content, css), encoding="utf-8")
     (DIST / ".nojekyll").write_text("", encoding="utf-8")
 
-    pages = 2 + len(content["projects"])
+    pages = 2 + len(content["projects"]) + bool(content.get("profile"))
     size = (DIST / "index.html").stat().st_size
     print(f"built {pages} pages into dist/ (index.html {size / 1024:.1f} KB, main.js {len(js) / 1024:.1f} KB)")
 

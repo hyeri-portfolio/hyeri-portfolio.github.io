@@ -11,12 +11,25 @@
 
 | 항목 | 위치 |
 | --- | --- |
-| 상단 바 (직함 / 연도 / 연락처 링크) | `header` |
+| 상단 바 (직함 / 연도 / Profile 링크 / Contact 버튼) | `header` (`profile` = 프로필 링크 글자, `right` = 버튼 글자) |
 | 로고 아래 두 줄 소개 | `hero.subtitle` |
 | 소개 문단, 4개 항목 (Concepting, Quality Control …) | `about` |
+| 프로필 페이지 (`/profile/`) | `profile` (아래 참고) |
 | 프로젝트 | `projects` (아래 참고) |
 | 홈 화면 카드 배치 | `home` (`pair` = 두 칸, `single` = 한 칸, `about` = 소개 박스) |
 | 하단 문구, 이메일, 전화, SNS 링크 | `contact` (`links`에 `{"label": "Instagram", "url": "https://…"}`를 넣으면 나타나요) |
+
+### 프로필 페이지의 구성
+
+```
+role        이름 아래 한 줄 ("Art Director + AI Director" → 괄호로 나눠서 표시)
+summary     요약 문단,  facts  오른쪽 정보 표 [["Based in", "Seoul, South Korea"], …]
+stats       숫자 카드 [{"value": "11,000+", "label": "…", "note": "작은 위 글씨"}]
+experience  회사, 직함, 기간, 설명 + items (kind, title, period, points, links: [{"slug": "jongga"}])
+            links의 slug는 프로젝트 주소이고, 버튼 글자는 그 프로젝트 제목이 자동으로 들어가요
+skills, software   태그 목록,  awards  [{"title", "org", "date"}]
+education   [{"title", "detail", "date"}],  languages  [["Korean", "Native"], …]
+```
 
 ### 프로젝트 한 개의 구성
 

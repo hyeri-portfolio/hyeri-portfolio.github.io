@@ -10,7 +10,8 @@
   "header": {
     "left": "Art Director + AI Director",
     "center": "2026",
-    "right": "Contact"
+    "right": "Contact",
+    "profile": "Profile"
   },
   "hero": {
     "name": "Hyeri Kim",
@@ -48,6 +49,175 @@
           "Spearheaded K-POP artist (SEVENTEEN) IP integration across digital and physical touchpoints."
         ]
       }
+    ]
+  },
+  "profile": {
+    "title": "Profile",
+    "role": "Art Director + AI Director",
+    "summary": "Art Director with 5 years of experience bridging global IPs (Tottenham Hotspur, K-POP) and explosive live fandom experiences. Proven track record of navigating complex multinational stakeholder interests, controlling large-scale on-site logistics, and driving tangible commercial success through data-driven creativity. Forward-thinking leader who accelerates organizational efficiency by establishing Generative AI multimedia pipelines.",
+    "facts": [
+      [
+        "Based in",
+        "Seoul, South Korea"
+      ],
+      [
+        "Experience",
+        "5 years — MonF, Art Director"
+      ],
+      [
+        "Focus",
+        "Global IPs, live fandom experiences, AI-driven campaigns"
+      ],
+      [
+        "Languages",
+        "Korean, English, Spanish"
+      ]
+    ],
+    "stats": [
+      {
+        "value": "11,000+",
+        "label": "Pop-up store attendees",
+        "note": "Daesang Jongga"
+      },
+      {
+        "value": "164.8%",
+        "label": "Instagram follower growth",
+        "note": "Daesang Jongga"
+      },
+      {
+        "value": "5M+",
+        "label": "YouTube views",
+        "note": "Manifesto film with SEVENTEEN's Hoshi"
+      },
+      {
+        "value": "No.1",
+        "label": "Sales on Korea's top commerce platform",
+        "note": "Haitai Bravo Cone"
+      }
+    ],
+    "experience": {
+      "company": "MonF",
+      "role": "Art Director",
+      "period": "Oct 2020 — Aug 2025",
+      "place": "South Korea",
+      "about": "A creative agency focused on experiential marketing, global IPs, and AI-driven brand campaigns.",
+      "items": [
+        {
+          "kind": "Global IP Partnerships",
+          "title": "Paris Baguette × Tottenham Hotspur",
+          "period": "Nov 2024 — May 2025",
+          "points": [
+            "Orchestrated the official launch of the global sports IP partnership campaign, strategically aligning global IP guidelines with local sales objectives.",
+            "Spearheaded cross-border communications with global agencies to deliver high-impact visual assets strictly within the timeline and budget.",
+            "Directed on-site promotional events targeting sports fandoms, seamlessly connecting physical brand experiences with product sales."
+          ],
+          "links": [
+            {
+              "slug": "paris-baguette-tasty-match"
+            }
+          ]
+        },
+        {
+          "kind": "Overseas Experiential Campaign",
+          "title": "Daesang Jongga Japan Pop-up",
+          "period": "Jan 2025 — Aug 2025",
+          "points": [
+            "Managed end-to-end on-site production as Chief Art Director, negotiating with local Japanese vendors to secure tailored global visual assets.",
+            "Navigated multinational stakeholder interests through real-time communications with local Japanese ad agencies during the brand's overseas launch."
+          ]
+        },
+        {
+          "kind": "Live Event UX & Crowd Control",
+          "title": "Daesang Jongga Pop-up Stores",
+          "period": "Jan 2023 — Aug 2024",
+          "points": [
+            "Attracted 11,000+ attendees and achieved a 164.8% Instagram follower growth by designing a highly immersive, theatrical pop-up space.",
+            "Controlled complex on-site logistics and collaborated with spatial vendors to construct a large-scale LED display and mirror-reflection media art zone without safety incidents.",
+            "Transformed the static brand vision into a dynamic offline audience experience by analyzing K-POP fandom trends to induce voluntary viral engagement."
+          ],
+          "links": [
+            {
+              "slug": "jongga"
+            }
+          ]
+        },
+        {
+          "kind": "Mega-Artist IP Handling & Fandom Virality",
+          "title": "SEVENTEEN's Hoshi & Seungkwan",
+          "period": "Jan 2023 — Aug 2024",
+          "points": [
+            "Achieved 5,000,000+ YouTube views by conceptualizing and directing a manifesto video campaign featuring K-POP ambassador (SEVENTEEN's Hoshi).",
+            "Secured a competitive pitch and drove the product (Haitai Bravo Cone) to #1 in sales on Korea's top commerce platform by strategizing a sales-linked campaign utilizing SEVENTEEN's Seungkwan."
+          ],
+          "links": [
+            {
+              "slug": "bravo-cone"
+            }
+          ]
+        }
+      ]
+    },
+    "skills": [
+      "Visual Art Direction",
+      "Integrated Marketing",
+      "Stakeholder Management",
+      "Experiential Marketing",
+      "Fandom Engagement Strategy",
+      "Spatial Concept Directing",
+      "Vendor Negotiation"
+    ],
+    "software": [
+      "Figma",
+      "Midjourney",
+      "Kling",
+      "Higgsfield",
+      "Luma",
+      "Adobe Creative Suite",
+      "Prompt Engineering",
+      "AI Workflow Optimization"
+    ],
+    "awards": [
+      {
+        "title": "Brand Identity",
+        "org": "iF Product Design Award",
+        "date": "Apr 2024"
+      },
+      {
+        "title": "Bronze & Crystal Prize",
+        "org": "MAD STARS (Busan International Advertisement Competition)",
+        "date": "Aug 2019"
+      },
+      {
+        "title": "Bronze Prize",
+        "org": "Summit Creative Award, USA",
+        "date": "Jul 2019"
+      },
+      {
+        "title": "Shortlisted & Finalist",
+        "org": "New York Festivals Advertising Awards, USA",
+        "date": "2018 — 2019"
+      }
+    ],
+    "education": [
+      {
+        "title": "Kyungdong University",
+        "detail": "BA, Visual Design",
+        "date": "Mar 2014 — Feb 2019"
+      }
+    ],
+    "languages": [
+      [
+        "Korean",
+        "Native"
+      ],
+      [
+        "English",
+        "Advanced"
+      ],
+      [
+        "Spanish",
+        "Basic"
+      ]
     ]
   },
   "projects": [

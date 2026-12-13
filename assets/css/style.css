@@ -220,7 +220,7 @@ a { color: inherit; }
 .topbar {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
-  align-items: start;
+  align-items: center;
   gap: 16px;
   padding-top: 23px;
   font: 500 12px/1.2 var(--mono);
@@ -232,6 +232,27 @@ a { color: inherit; }
 .topbar > :last-child { justify-self: end; }
 .topbar a { text-decoration: none; }
 .topbar a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.topbar__nav { display: flex; align-items: center; gap: 22px; }
+.topbar__link[aria-current="page"] { text-decoration: underline; text-underline-offset: 3px; }
+
+/* solid call-to-action; the negative margin keeps the bar as tall as its text */
+.btn-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  margin: -10px 0;
+  padding: 0 14px 0 16px;
+  border-radius: 34px;
+  background: var(--accent);
+  color: #fff;
+  transition: background-color .3s ease;
+}
+
+.btn-cta svg { width: 10px; height: 10px; transition: transform .45s var(--ease); }
+.topbar .btn-cta:hover { text-decoration: none; background: var(--ink); }
+.btn-cta:hover svg { transform: translate(2px, -2px); }
 
 /* --------------------------------------------------------------------------
    Hero / logotype
@@ -674,6 +695,163 @@ a { color: inherit; }
 .notfound a { font: 500 16px/1.2 var(--mono); text-transform: uppercase; }
 
 /* --------------------------------------------------------------------------
+   Profile page
+   -------------------------------------------------------------------------- */
+
+.pf-intro { padding-top: 64px; color: var(--accent); }
+
+.pf-eyebrow,
+.pf-role {
+  margin: 0;
+  font: 500 16px/1.2 var(--mono);
+  letter-spacing: -.01em;
+  text-transform: uppercase;
+}
+
+.pf-eyebrow { display: flex; justify-content: space-between; gap: 24px; }
+
+.pf-name {
+  margin: 48px 0 0 -.05em;
+  font: 500 clamp(72px, 13.2vw, 220px)/.84 var(--sans);
+  letter-spacing: -.065em;
+}
+
+.pf-role { margin-top: 40px; font-size: 20px; line-height: 24px; }
+
+.pf-summary { margin-top: 112px; }
+.pf-summary .overview,
+.pf-summary .meta { min-height: 460px; }
+.pf-summary .overview__text { max-width: 760px; }
+
+.pf-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.pf-stat {
+  display: flex;
+  flex-direction: column;
+  min-height: 300px;
+  padding: 32px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--accent);
+}
+
+.io .pf-stat[data-reveal] { transition-delay: var(--d, 0s); }
+
+.pf-stat__note,
+.pf-card__label,
+.pf-job__kind,
+.pf-job__period,
+.pf-row__date {
+  margin: 0;
+  font: 500 14px/1.3 var(--mono);
+  letter-spacing: -.01em;
+  text-transform: uppercase;
+}
+
+.pf-stat__note { opacity: .6; }
+.pf-stat__value { margin: auto 0 14px; font: 500 76px/.9 var(--sans); letter-spacing: -.055em; }
+.pf-stat__label { min-height: 2.6em; margin: 0; font: 500 17px/1.3 var(--sans); letter-spacing: -.02em; color: var(--ink); }
+
+.pf-exp__company { margin: -6px 0 0; font: 500 72px/.95 var(--sans); letter-spacing: -.055em; }
+.pf-exp__role { margin: -14px 0 0; font: 500 26px/1.2 var(--sans); letter-spacing: -.03em; }
+.pf-exp__about { margin: 0; font: 500 17px/1.4 var(--sans); letter-spacing: -.02em; color: var(--ink); }
+
+.pf-job {
+  display: grid;
+  gap: 24px;
+  padding: 28px 0 56px;
+  border-top: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+.pf-job:last-child { padding-bottom: 0; }
+
+.pf-job__head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 14px 24px;
+  color: var(--accent);
+}
+
+.pf-job__kind { display: flex; gap: 16px; opacity: .6; }
+.pf-job__period { opacity: .6; text-align: right; white-space: nowrap; }
+.pf-job__title { grid-column: 1 / -1; margin: 0; font: 500 40px/1.06 var(--sans); letter-spacing: -.045em; }
+
+.pf-job__points { display: grid; gap: 14px; max-width: 760px; margin: 0; padding: 0; list-style: none; }
+
+.pf-job__points li {
+  position: relative;
+  padding-left: 30px;
+  font: 500 17px/1.45 var(--sans);
+  letter-spacing: -.02em;
+  color: var(--ink);
+}
+
+.pf-job__points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .7em;
+  width: 14px;
+  height: 1.5px;
+  background: var(--accent);
+}
+
+.pf-caps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 160px;
+}
+
+.pf-card {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  min-height: 320px;
+  padding: 40px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--accent);
+}
+
+.pf-card--half { grid-column: span 2; }
+
+.pf-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.pf-tag { height: 36px; background: #fff; color: var(--ink); font-size: 14px; }
+
+.pf-rows { display: grid; gap: 24px; margin: 0; padding: 0; list-style: none; }
+.pf-rows li { display: grid; grid-template-columns: 1fr auto; gap: 6px 24px; }
+.pf-row__title { margin: 0; font: 500 22px/1.2 var(--sans); letter-spacing: -.03em; }
+.pf-row__org { grid-column: 1 / -1; margin: 0; font: 500 15px/1.35 var(--sans); letter-spacing: -.01em; color: var(--ink); }
+.pf-row__date { grid-column: 2; grid-row: 1; align-self: baseline; opacity: .6; white-space: nowrap; }
+
+/* narrow cards stack the date under the text */
+.pf-card:not(.pf-card--half) .pf-rows li { grid-template-columns: 1fr; }
+.pf-card:not(.pf-card--half) .pf-row__date { grid-column: 1; grid-row: auto; }
+
+.pf-langs { display: grid; margin: 0; padding: 0; list-style: none; }
+
+.pf-langs li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  font: 500 22px/1.2 var(--sans);
+  letter-spacing: -.03em;
+}
+
+.pf-langs li:first-child { padding-top: 0; }
+.pf-langs li:last-child { border-bottom: 0; }
+.pf-langs span:last-child { font: 500 14px/1.3 var(--mono); letter-spacing: -.01em; text-transform: uppercase; opacity: .6; }
+
+/* --------------------------------------------------------------------------
    Motion (only when JS is on and the visitor has not asked for less motion)
    -------------------------------------------------------------------------- */
 
@@ -694,7 +872,8 @@ a { color: inherit; }
     animation: rise 1.2s var(--ease) calc(1.2s + var(--d, 0s)) both;
   }
 
-  .js .p-hero.is-intro { animation-delay: .25s; }
+  .js .p-hero.is-intro,
+  .js .pf-intro.is-intro { animation-delay: .25s; }
 
   .io [data-reveal] {
     opacity: 0;
@@ -791,6 +970,15 @@ a { color: inherit; }
   .meta { gap: 48px; }
   .meta dl { grid-template-columns: repeat(2, 1fr); }
   .others li a { grid-template-columns: 200px 1fr; }
+  .pf-summary { margin-top: 80px; }
+  .pf-summary .overview, .pf-summary .meta { min-height: 0; }
+  .pf-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pf-stat { min-height: 240px; }
+  .pf-stat__value { font-size: 64px; }
+  .pf-exp__company { font-size: 56px; }
+  .pf-job__title { font-size: 32px; }
+  .pf-caps { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 120px; }
+  .pf-card { padding: 32px; min-height: 0; }
 }
 
 @media (max-width: 809px) {
@@ -829,4 +1017,32 @@ a { color: inherit; }
   .others { grid-template-columns: 1fr; margin-top: 56px; padding-top: 32px; }
   .others__preview { display: none; }
   .others li a { grid-template-columns: 1fr auto; padding: 6px 0; font-size: 14px; }
+  .topbar__nav { gap: 14px; }
+  .btn-cta { height: 30px; margin: -8px 0; padding: 0 11px 0 12px; gap: 6px; }
+  .pf-intro { padding-top: 40px; }
+  .pf-eyebrow { font-size: 12px; }
+  .pf-name { margin-top: 32px; }
+  .pf-role { margin-top: 24px; font-size: 13px; line-height: 17px; }
+  .pf-summary { margin-top: 56px; }
+  .pf-stats { gap: 8px; margin-top: 8px; }
+  .pf-stat { min-height: 180px; padding: 18px; }
+  .pf-stat__note { font-size: 11px; }
+  .pf-stat__value { margin-bottom: 10px; font-size: 40px; }
+  .pf-stat__label { font-size: 14px; }
+  .pf-exp__company { font-size: 44px; }
+  .pf-exp__role { margin-top: -10px; font-size: 22px; }
+  .pf-exp__about { font-size: 16px; }
+  .pf-job { gap: 18px; padding: 22px 0 40px; }
+  .pf-job__head { grid-template-columns: 1fr; gap: 8px; }
+  .pf-job__period { grid-row: 2; text-align: left; }
+  .pf-job__title { font-size: 26px; }
+  .pf-job__points li { padding-left: 24px; font-size: 16px; }
+  .pf-job__points li::before { width: 11px; }
+  .pf-caps { grid-template-columns: 1fr; gap: 8px; margin-top: 88px; }
+  .pf-card--half { grid-column: auto; }
+  .pf-card { gap: 24px; padding: 24px; }
+  .pf-tag { height: 30px; font-size: 12px; }
+  .pf-rows li { grid-template-columns: 1fr; }
+  .pf-row__date { grid-column: 1; grid-row: auto; }
+  .pf-row__title, .pf-langs li { font-size: 19px; }
 }
