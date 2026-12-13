@@ -24,6 +24,8 @@ sys.path.insert(0, str(ROOT / "tools"))
 from make_logo import CAP, build as build_logo, fmt  # noqa: E402
 
 VIDEO_EXT = (".mp4", ".webm", ".mov")
+OG_IMAGE = "assets/og.png"  # made by tools/make_og.py
+OG_SIZE = (2400, 1260)
 FONTS = (
     "https://fonts.googleapis.com/css2?family=DM+Mono:wght@500"
     "&family=DM+Sans:opsz,wght@9..40,500;9..40,600&display=swap"
@@ -168,8 +170,16 @@ def document(*, title: str, description: str, accent: str, body: str, prefix: st
     if url:
         og.append(f'<meta property="og:url" content="{e(url)}">')
         og.append(f'<link rel="canonical" href="{e(url)}">')
-    if image and url and not image.lower().endswith((".svg",) + VIDEO_EXT):
+    # link previews need a raster image: a project's own cover when it is a photo,
+    # otherwise the shared card made by tools/make_og.py
+    if not image or image.lower().endswith((".svg",) + VIDEO_EXT):
+        image = OG_IMAGE if (ROOT / OG_IMAGE).exists() else None
+    if image and site.get("url"):
         og.append(f'<meta property="og:image" content="{e(site["url"].rstrip("/") + "/" + image)}">')
+        if image == OG_IMAGE:
+            og.append(f'<meta property="og:image:width" content="{OG_SIZE[0]}">')
+            og.append(f'<meta property="og:image:height" content="{OG_SIZE[1]}">')
+        og.append(f'<meta property="og:image:alt" content="{e(site.get("title", title))}">')
     return f"""<!doctype html>
 <html lang="{e(site.get('lang', 'en'))}" data-page="{page}">
 <head>
@@ -238,7 +248,7 @@ def build_home(c: dict, css: str) -> str:
     return document(
         title=site["title"], description=site["description"], accent=site["accent"], body=body,
         prefix=prefix, site=site, css=css, page="home",
-        image=c["projects"][0]["cover"]["src"] if c["projects"] else None,
+        image=OG_IMAGE,
     )
 
 

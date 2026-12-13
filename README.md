@@ -45,5 +45,6 @@ assets/js/main.js       ← 인트로, 스크롤 등장, 영상 지연 로딩
 assets/img/             ← 이미지·영상
 tools/make_logo.py      ← HYERI KIM 로고 글자 생성기
 tools/make_placeholders.py ← 임시 그래픽 생성기
+tools/make_og.py        ← 링크 공유 썸네일(assets/og.png) 생성기. 이름·부제를 바꾸면 `python tools/make_og.py` 다시 실행
 .github/workflows/      ← 자동 배포
 ```
