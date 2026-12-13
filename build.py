@@ -47,6 +47,33 @@ def minify_js(js: str) -> str:
     return "\n".join(ln for ln in lines if ln and not ln.startswith("/*") and not ln.startswith("//"))
 
 
+# Runs in <head> before first paint. Decides whether the home page plays the
+# splash (direct visits and reloads; not when arriving from another page of the
+# site) and blocks scrolling while it plays.
+HEAD_SCRIPT = (
+    "(function(){var d=document.documentElement;d.classList.add('js');"
+    "if(d.dataset.page!=='home')return;"
+    "if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;"
+    "var r=document.referrer;if(r&&r.indexOf(location.origin)===0&&r.split('#')[0]!==location.href.split('#')[0])return;"
+    "d.classList.add('splash');"
+    "if('scrollRestoration' in history)history.scrollRestoration='manual';scrollTo(0,0);"
+    "var k={32:1,33:1,34:1,35:1,36:1,38:1,40:1},o={passive:false},ev=['wheel','touchmove','keydown'];"
+    "function s(e){if(e.type!=='keydown'||k[e.keyCode])e.preventDefault()}"
+    "ev.forEach(function(t){addEventListener(t,s,o)});"
+    "setTimeout(function(){ev.forEach(function(t){removeEventListener(t,s,o)})},2750)})();"
+)
+
+# Runs right after the logo is parsed: works out where the small splash logo
+# sits (centred; vertically centred on narrow screens) as a transform from its
+# final place, so the page never shifts.
+SPLASH_SCRIPT = (
+    "(function(){var d=document.documentElement;if(!d.classList.contains('splash'))return;"
+    "var l=document.querySelector('.logo'),b=l.getBoundingClientRect(),vw=d.clientWidth,vh=innerHeight,m=vw<810;"
+    "var w=m?vw*.69:vw*.185,s=w/b.width,h=b.height*s,x=(vw-w)/2-b.left,y=(m?(vh-h)/2:vh*.24)-b.top;"
+    "l.style.setProperty('--sx',x+'px');l.style.setProperty('--sy',y+'px');l.style.setProperty('--ss',s);"
+    "l.dataset.box=[b.left,b.top,w,h].join(',')})();"
+)
+
 ARROW = (
     '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M4.5 3H11v6.5" '
     'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -61,6 +88,11 @@ def media(item: dict, prefix: str, eager: bool = False) -> str:
         return f'<video muted loop playsinline preload="none" data-src="{e(src)}"{poster} aria-label="{alt}"></video>'
     load = 'loading="eager" fetchpriority="high"' if eager else 'loading="lazy"'
     return f'<img src="{e(src)}" alt="{alt}" {load} decoding="async">'
+
+
+def gl(item: dict) -> str:
+    """Mark image containers for the WebGL scroll effect (videos stay plain DOM)."""
+    return "" if item["src"].lower().endswith(VIDEO_EXT) else " data-gl"
 
 
 def words(text: str) -> str:
@@ -86,7 +118,7 @@ def card(p: dict, ratio: str, prefix: str, *, intro: bool = False, delay: float 
     reveal = "" if intro else " data-reveal"
     return (
         f'<a class="{cls}" href="{prefix}projects/{e(p["slug"])}/"{attrs}{reveal}>'
-        f'<div class="card__media">{media(p["cover"], prefix, eager=intro)}</div>'
+        f'<div class="card__media"{gl(p["cover"])}>{media(p["cover"], prefix, eager=intro)}</div>'
         f'{pills(p)}<span class="sr-only">{e(p["title"])}: {e(p["tagline"])}</span></a>'
     )
 
@@ -94,9 +126,10 @@ def card(p: dict, ratio: str, prefix: str, *, intro: bool = False, delay: float 
 def logo_svg() -> str:
     width, letters = build_logo()
     paths = "".join(f'<path style="--i:{i}" d="{d}"/>' for i, d in enumerate(letters))
+    veil = f'<rect class="logo__veil" x="-4" y="-8" width="{fmt(width + 8)}" height="{fmt(CAP + 16)}"/>'
     return (
         f'<svg class="logo" viewBox="0 0 {fmt(width)} {fmt(CAP)}" aria-hidden="true" focusable="false">'
-        f"{paths}</svg>"
+        f"{paths}{veil}</svg><script>{SPLASH_SCRIPT}</script>"
     )
 
 
@@ -124,7 +157,7 @@ def contact(c: dict) -> str:
 
 
 def document(*, title: str, description: str, accent: str, body: str, prefix: str, site: dict,
-             path: str = "", css: str, image: str | None = None) -> str:
+             path: str = "", css: str, image: str | None = None, page: str = "project") -> str:
     url = site.get("url", "").rstrip("/") + "/" + path if site.get("url") else ""
     og = [
         f'<meta property="og:type" content="website">',
@@ -138,7 +171,7 @@ def document(*, title: str, description: str, accent: str, body: str, prefix: st
     if image and url and not image.lower().endswith((".svg",) + VIDEO_EXT):
         og.append(f'<meta property="og:image" content="{e(site["url"].rstrip("/") + "/" + image)}">')
     return f"""<!doctype html>
-<html lang="{e(site.get('lang', 'en'))}">
+<html lang="{e(site.get('lang', 'en'))}" data-page="{page}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -152,7 +185,7 @@ def document(*, title: str, description: str, accent: str, body: str, prefix: st
 <link rel="preload" as="style" href="{FONTS}" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="{FONTS}"></noscript>
 <style>{css}</style>
-<script>document.documentElement.classList.add('js')</script>
+<script>{HEAD_SCRIPT}</script>
 <script src="{prefix}assets/main.js" defer></script>
 </head>
 <body>
@@ -204,7 +237,7 @@ def build_home(c: dict, css: str) -> str:
     body = f'{bar}<main>{hero}<section class="works" aria-label="Selected work">{"".join(rows)}</section></main>{contact(c["contact"])}'
     return document(
         title=site["title"], description=site["description"], accent=site["accent"], body=body,
-        prefix=prefix, site=site, css=css,
+        prefix=prefix, site=site, css=css, page="home",
         image=c["projects"][0]["cover"]["src"] if c["projects"] else None,
     )
 
@@ -220,7 +253,7 @@ def build_project(c: dict, idx: int, css: str) -> str:
         f'<a href="{e(h.get("rightUrl", "#contact"))}">{e(h["right"])}</a>',
     )
     hero = (
-        f'<section class="p-hero is-intro"><div class="media">{media(p["cover"], prefix, eager=True)}</div>'
+        f'<section class="p-hero is-intro"><div class="media"{gl(p["cover"])}>{media(p["cover"], prefix, eager=True)}</div>'
         f'<div class="card__info"><div class="pills"><h1 class="pill pill--name">{e(p["title"])}</h1>'
         f'<span class="pill pill--tag">{e(p["tagline"])}</span></div></div></section>'
     )
@@ -237,7 +270,7 @@ def build_project(c: dict, idx: int, css: str) -> str:
     )
     gallery = "".join(
         f'<figure class="{"is-wide" if g.get("shape") == "wide" else ""}" data-reveal>'
-        f'<div class="media">{media(g, prefix)}</div></figure>'
+        f'<div class="media"{gl(g)}>{media(g, prefix)}</div></figure>'
         for g in p.get("gallery", [])
     )
     others = [o for o in c["projects"] if o["slug"] != p["slug"]]
@@ -277,7 +310,8 @@ def build_404(c: dict, css: str) -> str:
         f'<a class="u-line" href="{e(home)}">↳ Back to the portfolio</a></main>'
     )
     doc = document(title=f'Not found — {c["hero"]["name"]}', description=site["description"],
-                   accent=site["accent"], body=body, prefix=home if home != "/" else "/", site=site, css=css)
+                   accent=site["accent"], body=body, prefix=home if home != "/" else "/", site=site, css=css,
+                   page="404")
     return doc
 
 

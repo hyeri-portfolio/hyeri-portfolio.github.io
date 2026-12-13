@@ -1,9 +1,39 @@
-/* Hyeri Kim — portfolio. Small, dependency-free enhancements (~3 KB). */
+/* Hyeri Kim — portfolio. Small, dependency-free enhancements. */
 (() => {
   const doc = document;
   const root = doc.documentElement;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const splash = root.classList.contains("splash");
   const scrollTimeline = CSS.supports && CSS.supports("animation-timeline: view()");
+  const SPLASH_GROW = 2700; // ms after navigation start, keep in sync with style.css
+
+  /* ---- Splash: the small logo follows the cursor until it grows into place */
+  if (splash && finePointer) {
+    const logo = doc.querySelector(".logo");
+    const [bx, by, w, h] = (logo.dataset.box || "0,0,0,0").split(",").map(Number);
+    let cx = parseFloat(logo.style.getPropertyValue("--sx")) || 0;
+    let cy = parseFloat(logo.style.getPropertyValue("--sy")) || 0;
+    let tx = cx;
+    let ty = cy;
+    let raf = 0;
+    const follow = () => {
+      raf = 0;
+      if (performance.now() > SPLASH_GROW) return;
+      cx += (tx - cx) * 0.12;
+      cy += (ty - cy) * 0.12;
+      logo.style.setProperty("--sx", cx + "px");
+      logo.style.setProperty("--sy", cy + "px");
+      if (Math.abs(tx - cx) + Math.abs(ty - cy) > 0.2) raf = requestAnimationFrame(follow);
+    };
+    const onMove = (e) => {
+      if (performance.now() > SPLASH_GROW) return removeEventListener("pointermove", onMove);
+      tx = e.clientX - w / 2 - bx;
+      ty = e.clientY - h / 2 - by;
+      if (!raf) raf = requestAnimationFrame(follow);
+    };
+    addEventListener("pointermove", onMove, { passive: true });
+  }
 
   /* ---- Subtitle: scramble-type effect ------------------------------------ */
   const sub = doc.querySelector(".hero__sub");
@@ -13,7 +43,7 @@
     const glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+=/<>";
     const blank = (s) => s.replace(/[^\s]/g, " ");
     lines.forEach((l, i) => (l.textContent = blank(finals[i])));
-    const start = performance.now() + 1000;
+    const start = Math.max(performance.now(), splash ? 3100 : 1000);
     const dur = 900;
     const tick = (now) => {
       if (now < start) return requestAnimationFrame(tick);
@@ -37,7 +67,7 @@
   }
 
   /* ---- Reveal on scroll ---------------------------------------------------- */
-  if (!reduce && "IntersectionObserver" in window) {
+  const startReveal = () => {
     const targets = [...doc.querySelectorAll("[data-reveal]")];
     if (!scrollTimeline) targets.push(...doc.querySelectorAll(".words"));
     const vh = innerHeight;
@@ -58,6 +88,10 @@
       { rootMargin: "0px 0px -12% 0px" }
     );
     targets.forEach((el) => el.classList.contains("is-in") || io.observe(el));
+  };
+  if (!reduce && "IntersectionObserver" in window) {
+    if (splash) setTimeout(startReveal, Math.max(0, 3100 - performance.now()));
+    else startReveal();
   }
 
   /* ---- Videos: load and play only while visible ------------------------- */
@@ -87,5 +121,219 @@
       a.addEventListener("focus", () => set(i));
     });
     doc.querySelector(".others ul")?.addEventListener("mouseleave", () => set(-1));
+  }
+
+  /* ---- Custom cursor: a small dot that inverts what is under it ---------- */
+  if (finePointer) {
+    const dot = doc.createElement("div");
+    dot.className = "cursor";
+    dot.setAttribute("aria-hidden", "true");
+    doc.body.appendChild(dot);
+    let x = -100, y = -100, tx = x, ty = y, raf = 0;
+    const step = () => {
+      x += (tx - x) * 0.35;
+      y += (ty - y) * 0.35;
+      dot.style.transform = `translate3d(${x}px,${y}px,0)`;
+      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.1 ? requestAnimationFrame(step) : 0;
+    };
+    addEventListener(
+      "pointermove",
+      (e) => {
+        if (e.pointerType !== "mouse") return;
+        if (!dot.classList.contains("is-on")) {
+          x = tx = e.clientX;
+          y = ty = e.clientY;
+          dot.classList.add("is-on");
+        }
+        tx = e.clientX;
+        ty = e.clientY;
+        if (!raf) raf = requestAnimationFrame(step);
+      },
+      { passive: true }
+    );
+    doc.addEventListener("mouseout", (e) => e.relatedTarget || dot.classList.remove("is-on"));
+  }
+
+  /* ---- WebGL: images flare outward as they reach the bottom of the screen */
+  const nodes = [...doc.querySelectorAll("[data-gl]")];
+  if (nodes.length && !reduce) {
+    const canvas = doc.createElement("canvas");
+    canvas.className = "gl";
+    canvas.setAttribute("aria-hidden", "true");
+    const gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false });
+    if (gl) flare(gl, canvas, nodes);
+  }
+
+  function flare(gl, canvas, nodes) {
+    const VS = `
+      attribute vec2 aPos;
+      uniform vec4 uRect;
+      uniform vec2 uView;
+      uniform vec3 uFx;
+      varying vec2 vUv;
+      void main() {
+        vec2 p = uRect.xy + aPos * uRect.zw;
+        float t = clamp((p.y - (uView.y - uFx.x)) / uFx.x, 0.0, 1.0);
+        float f = t * t * (1.0 + t) * 0.5;
+        float cx = uRect.x + uRect.z * 0.5;
+        p.x += ((p.x - cx) * uFx.y + (p.x - uView.x * 0.5) * uFx.z) * f;
+        vUv = aPos;
+        gl_Position = vec4(p.x / uView.x * 2.0 - 1.0, 1.0 - p.y / uView.y * 2.0, 0.0, 1.0);
+      }`;
+    const FS = `
+      #ifdef GL_FRAGMENT_PRECISION_HIGH
+      precision highp float;
+      #else
+      precision mediump float;
+      #endif
+      uniform sampler2D uTex;
+      uniform vec2 uSize;
+      uniform vec2 uImg;
+      uniform float uRadius;
+      uniform float uAlpha;
+      varying vec2 vUv;
+      void main() {
+        float rs = uSize.x / uSize.y;
+        float ri = uImg.x / uImg.y;
+        vec2 sc = rs > ri ? vec2(1.0, ri / rs) : vec2(rs / ri, 1.0);
+        vec4 c = texture2D(uTex, (vUv - 0.5) * sc + 0.5);
+        vec2 q = abs(vUv * uSize - uSize * 0.5) - (uSize * 0.5 - uRadius);
+        float d = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - uRadius;
+        gl_FragColor = c * clamp(0.5 - d, 0.0, 1.0) * uAlpha;
+      }`;
+    const shader = (type, src) => {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      return s;
+    };
+    const prog = gl.createProgram();
+    gl.attachShader(prog, shader(gl.VERTEX_SHADER, VS));
+    gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, FS));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+    gl.useProgram(prog);
+
+    // a tall strip: the warp only depends on screen y, so two vertices per row are enough
+    const ROWS = 48;
+    const verts = new Float32Array((ROWS + 1) * 4);
+    for (let i = 0; i <= ROWS; i++) verts.set([0, i / ROWS, 1, i / ROWS], i * 4);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, verts, gl.STATIC_DRAW);
+    const aPos = gl.getAttribLocation(prog, "aPos");
+    gl.enableVertexAttribArray(aPos);
+    gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+    const U = (n) => gl.getUniformLocation(prog, n);
+    const u = { rect: U("uRect"), view: U("uView"), fx: U("uFx"), size: U("uSize"), img: U("uImg"), radius: U("uRadius"), alpha: U("uAlpha") };
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+
+    let vw = 0, vh = 0, dpr = 1, raf = 0, idle = 0, last = "", vel = 0, lastY = scrollY;
+
+    const items = nodes
+      .map((el) => ({ el, img: el.querySelector("img"), host: el.closest("[data-reveal], .is-intro") || el, tex: null, w: 0, h: 0 }))
+      .filter((it) => it.img);
+
+    const upload = (it) => {
+      const img = it.img;
+      if (it.tex || !img.complete || !img.naturalWidth) return;
+      let src = img, w = img.naturalWidth, h = img.naturalHeight;
+      const isSvg = /\.svg(\?|#|$)/i.test(img.currentSrc || img.src);
+      const max = 2048;
+      if (isSvg || w > max || h > max) {
+        // rasterise (SVG) or shrink (huge photos) to a sensible texture size
+        const target = Math.min(max, Math.max(512, it.el.offsetWidth * dpr * 1.25));
+        const k = Math.min(target / w, max / h, isSvg ? Infinity : 1);
+        const c = doc.createElement("canvas");
+        c.width = Math.max(1, Math.round(w * k));
+        c.height = Math.max(1, Math.round(h * k));
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        src = c; w = c.width; h = c.height;
+      }
+      const tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
+      Object.assign(it, { tex, w, h });
+      last = "";
+      kick();
+      // hide the DOM image only after the canvas has drawn it once
+      requestAnimationFrame(() => requestAnimationFrame(() => it.el.classList.add("gl-ready")));
+    };
+
+    const resize = () => {
+      dpr = Math.min(devicePixelRatio || 1, 2);
+      vw = root.clientWidth;
+      vh = innerHeight;
+      canvas.width = Math.round(vw * dpr);
+      canvas.height = Math.round(vh * dpr);
+      canvas.style.width = vw + "px";
+      canvas.style.height = vh + "px";
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      last = "";
+      kick();
+    };
+
+    const frame = () => {
+      raf = 0;
+      const y = scrollY;
+      vel += (y - lastY - vel) * 0.2;
+      lastY = y;
+      const band = Math.max(140, vh * 0.24);
+      const boost = 1 + Math.min(Math.abs(vel) / 70, 0.7);
+      let sig = `${vw},${vh},${boost.toFixed(3)}`;
+      const draws = [];
+      for (const it of items) {
+        if (!it.tex) continue;
+        const r = it.el.getBoundingClientRect();
+        if (!r.width || r.bottom < -40 || r.top > vh + 40) continue;
+        const a = +getComputedStyle(it.host).opacity;
+        const rad = parseFloat(getComputedStyle(it.el).borderTopLeftRadius) || 0;
+        sig += `|${r.left.toFixed(1)},${r.top.toFixed(1)},${r.width.toFixed(1)},${r.height.toFixed(1)},${rad.toFixed(1)},${a.toFixed(3)}`;
+        if (a > 0.001) draws.push([it, r, rad, a]);
+      }
+      if (sig !== last) {
+        last = sig;
+        idle = 0;
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.uniform2f(u.view, vw, vh);
+        gl.uniform3f(u.fx, band, 0.1 * boost, 0.05 * boost);
+        for (const [it, r, rad, a] of draws) {
+          gl.bindTexture(gl.TEXTURE_2D, it.tex);
+          gl.uniform4f(u.rect, r.left, r.top, r.width, r.height);
+          gl.uniform2f(u.size, r.width, r.height);
+          gl.uniform2f(u.img, it.w, it.h);
+          gl.uniform1f(u.radius, Math.min(rad, r.width / 2, r.height / 2));
+          gl.uniform1f(u.alpha, a);
+          gl.drawArrays(gl.TRIANGLE_STRIP, 0, (ROWS + 1) * 2);
+        }
+      } else idle++;
+      if (idle < 24) raf = requestAnimationFrame(frame);
+    };
+
+    function kick() {
+      idle = 0;
+      if (!raf) raf = requestAnimationFrame(frame);
+    }
+
+    canvas.addEventListener("webglcontextlost", () => {
+      items.forEach((it) => it.el.classList.remove("gl-ready"));
+      canvas.remove();
+    });
+
+    doc.body.insertBefore(canvas, doc.body.firstChild);
+    resize();
+    items.forEach((it) => {
+      if (it.img.complete) upload(it);
+      else it.img.addEventListener("load", () => upload(it), { once: true });
+    });
+    addEventListener("scroll", kick, { passive: true });
+    addEventListener("resize", resize);
+    for (const t of ["pointerover", "pointerout", "transitionrun", "animationstart"]) doc.addEventListener(t, kick, true);
   }
 })();

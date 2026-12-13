@@ -90,7 +90,7 @@ def art(w: int, h: int, pal, seed: int, label: str) -> str:
         f'font-size="{r(fs)}" font-weight="600" letter-spacing="1" fill="{ink}" opacity=".7">{label}</text>'
     )
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMid slice">'
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMid slice">'
         f'<rect width="{w}" height="{h}" fill="{bg}"/>{"".join(shapes)}{text}</svg>\n'
     )
 

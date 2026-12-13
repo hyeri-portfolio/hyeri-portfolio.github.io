@@ -50,7 +50,33 @@ a { color: inherit; }
   white-space: nowrap; border: 0;
 }
 
-.page { padding: 0 var(--pad) var(--pad); }
+.page { position: relative; z-index: 1; padding: 0 var(--pad) var(--pad); }
+
+/* WebGL scroll effect: images are drawn on a fixed canvas behind the page.
+   A container only hides its <img> once its texture is ready. */
+.gl { position: fixed; left: 0; top: 0; z-index: 0; pointer-events: none; }
+[data-gl].gl-ready { background: transparent; }
+[data-gl].gl-ready > img { visibility: hidden; }
+
+/* custom cursor (mouse only, added by main.js) */
+.cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 100;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: #fff;
+  mix-blend-mode: difference;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .3s ease;
+  will-change: transform;
+}
+
+.cursor.is-on { opacity: 1; }
 
 /* --------------------------------------------------------------------------
    Top bar
@@ -80,6 +106,7 @@ a { color: inherit; }
 
 .logo { width: 100%; height: auto; overflow: visible; }
 .logo path { fill: var(--accent); }
+.logo__veil { display: none; fill: #fff; fill-opacity: .9; }
 
 .hero__sub {
   margin: 80px 0 0;
@@ -486,6 +513,38 @@ a { color: inherit; }
   }
 }
 
+/* --------------------------------------------------------------------------
+   Splash (home page, first view): a small pale logo that follows the cursor,
+   fills in from left to right in two pulls, then grows into place.
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .splash .logo {
+    transform-origin: 0 0;
+    animation: logo-grow 1.25s cubic-bezier(.16, .84, .24, 1) 2.75s both;
+  }
+
+  .splash .logo path { opacity: 1; animation: none; }
+
+  .splash .logo__veil {
+    display: block;
+    transform-box: fill-box;
+    transform-origin: 100% 50%;
+    animation:
+      veil-a 1.1s cubic-bezier(.33, 1, .68, 1) .55s both,
+      veil-b 1s cubic-bezier(.33, 1, .68, 1) 1.7s forwards;
+  }
+
+  .splash .topbar { animation: splash-down .8s var(--ease-io) 2.9s both; }
+  .splash .hero__sub { animation-delay: 4.6s; }
+  .splash .is-intro { animation-delay: calc(3.1s + var(--d, 0s)); }
+  .splash:not(.io) [data-reveal] { opacity: 0; }
+}
+
+@keyframes logo-grow { from { transform: translate(var(--sx), var(--sy)) scale(var(--ss)); } }
+@keyframes veil-a { from { transform: scaleX(1); } to { transform: scaleX(.46); } }
+@keyframes veil-b { from { transform: scaleX(.46); } to { transform: scaleX(0); } }
+@keyframes splash-down { from { opacity: 0; transform: translateY(-50px); } }
 @keyframes fade-down { from { opacity: 0; transform: translateY(-10px); } }
 @keyframes letter-on { to { opacity: 1; } }
 @keyframes appear { to { opacity: 1; } }
