@@ -1,0 +1,571 @@
+{
+  "site": {
+    "title": "Hyeri Kim — Portfolio",
+    "description": "Portfolio of Hyeri Kim, designer. Selected works in brand identity, editorial, packaging and digital design.",
+    "url": "https://hyuck9859-web.github.io/hyeri-portfolio/",
+    "lang": "en",
+    "accent": "#FF2E31"
+  },
+  "header": {
+    "left": "Designer",
+    "center": "2026",
+    "right": "@hyeri.kim",
+    "rightUrl": "#"
+  },
+  "hero": {
+    "name": "Hyeri Kim",
+    "subtitle": [
+      "Designer & visual storyteller",
+      "Selected works 2021—2026"
+    ]
+  },
+  "about": {
+    "text": "I'm Hyeri Kim, a designer shaping brand identities, editorial pieces and digital experiences. I care about bold ideas, clear structure and the small details that make a piece of work feel alive.",
+    "lists": [
+      {
+        "title": "Skills",
+        "items": [
+          "Brand Identity",
+          "Editorial",
+          "Packaging",
+          "Motion Design",
+          "Web Design",
+          "Art Direction"
+        ]
+      },
+      {
+        "title": "Tools",
+        "items": [
+          "Figma",
+          "Illustrator",
+          "Photoshop",
+          "InDesign",
+          "After Effects",
+          "Blender"
+        ]
+      }
+    ]
+  },
+  "projects": [
+    {
+      "slug": "project-01",
+      "title": "Project 01",
+      "tagline": "Brand Identity",
+      "year": "2026",
+      "accent": "#FF2E31",
+      "cover": {
+        "src": "assets/img/placeholder/project-01-cover.svg",
+        "shape": "tall",
+        "alt": "Project 01 cover"
+      },
+      "overview": "A short introduction to this project: the brief, the idea behind it and what it became. Replace this paragraph in content.json with the real story of the work, the people involved and the result.",
+      "client": "Client Name",
+      "deliverables": [
+        "Branding",
+        "Visual Identity"
+      ],
+      "role": "Design",
+      "gallery": [
+        {
+          "src": "assets/img/placeholder/project-01-1.svg",
+          "shape": "wide",
+          "alt": ""
+        },
+        {
+          "src": "assets/img/placeholder/project-01-2.svg",
+          "shape": "square",
+          "alt": ""
+        },
+        {
+          "src": "assets/img/placeholder/project-01-3.svg",
+          "shape": "square",
+          "alt": ""
+        },
+        {
+          "src": "assets/img/placeholder/project-01-4.svg",
+          "shape": "wide",
+          "alt": ""
+        }
+      ]
+    },
+    {
+      "slug": "project-02",
+      "title": "Project 02",
+      "tagline": "Packaging",
+      "year": "2026",
+      "accent": "#18A84B",
+      "cover": {
+        "src": "assets/img/placeholder/project-02-cover.svg",
+        "shape": "tall",
+        "alt": "Project 02 cover"
+      },
+      "overview": "A short introduction to this project: the brief, the idea behind it and what it became. Replace this paragraph in content.json with the real story of the work, the people involved and the result.",
+      "client": "Client Name",
+      "deliverables": [
+        "Packaging",
+        "Branding"
+      ],
+      "role": "Design",
+      "gallery": [
+        {
+          "src": "assets/img/placeholder/project-02-1.svg",
+          "shape": "wide",
+          "alt": ""
+        },
+        {
+          "src": "assets/img/placeholder/project-02-2.svg",
+          "shape": "square",
+          "alt": ""
+        },
+        {
+          "src": "assets/img/placeholder/project-02-3.svg",
+          "shape": "square",
+          "alt": ""
+        },
+        {
+          "src": "assets/img/placeholder/project-02-4.svg",
+          "shape": "wide",
+          "alt": ""
+        }
+      ]
+    },
+    {
+      "slug": "project-03",
+      "title": "Project 03",
+      "tagline": "Campaign",
+      "year": "2025",
+      "accent": "#2E5BFF",
+      "cover": {
+        "src": "assets/img/placeholder/project-03-cover.svg",
+        "shape": "video",
+        "alt": "Project 03 cover"
+      },
+      "overview": "A short introduction to this project: the brief, the idea behind it and what it became. Replace this paragraph in content.json with the real story of the work, the people involved and the result.",
+      "client": "Client Name",
+      "deliverables": [
+        "Campaign",
+        "Photography"
+      ],
+      "role": "Design",
+      "gallery": [
+        {
+          "src": "assets/img/placeholder/project-03-1.svg",
+          "shape": "wide",
+          "alt": ""
+        },
+        {
+          "src": "assets/img/placeholder/project-03-2.svg",
+          "shape": "square",
+          "alt": ""
+        },
+        {
+          "src": "assets/img/placeholder/project-03-3.svg",
+          "shape": "square",
+          "alt": ""
+        },
+        {
+          "src": "assets/img/placeholder/project-03-4.svg",
+          "shape": "wide",
+          "alt": ""
+        }
+      ]
+    },
+    {
+      "slug": "project-04",
+      "title": "Project 04",
+      "tagline": "Editorial",
+      "year": "2025",
+      "accent": "#FF6A00",
+      "cover": {
+        "src": "assets/img/placeholder/project-04-cover.svg",
+        "shape": "landscape",
+        "alt": "Project 04 cover"
+      },
+      "overview": "A short introduction to this project: the brief, the idea behind it and what it became. Replace this paragraph in content.json with the real story of the work, the people involved and the result.",
+      "client": "Client Name",
+      "deliverables": [
+        "Editorial",
+        "Layout"
+      ],
+      "role": "Design",
+      "gallery": [
+        {
+          "src": "assets/img/placeholder/project-04-1.svg",
+          "shape": "wide",
+          "alt": ""
+        },
+        {
+          "src": "assets/img/placeholder/project-04-2.svg",
+          "shape": "square",
+          "alt": ""
+        },
+        {
+          "src": "assets/img/placeholder/project-04-3.svg",
+          "shape": "square",
+          "alt": ""
+        },
+        {
+          "src": "assets/img/placeholder/project-04-4.svg",
+          "shape": "wide",
+          "alt": ""
+        }
+      ]
+    },
+    {
+      "slug": "project-05",
+      "title": "Project 05",
+      "tagline": "Poster Series",
+      "year": "2024",
+      "accent": "#8A55FF",
+      "cover": {
+        "src": "assets/img/placeholder/project-05-cover.svg",
+        "shape": "landscape",
+        "alt": "Project 05 cover"
+      },
+      "overview": "A short introduction to this project: the brief, the idea behind it and what it became. Replace this paragraph in content.json with the real story of the work, the people involved and the result.",
+      "client": "Client Name",
+      "deliverables": [
+        "Poster",
+        "Print"
+      ],
+      "role": "Design",
+      "gallery": [
+        {
+          "src": "assets/img/placeholder/project-05-1.svg",
+          "shape": "wide",
+          "alt": ""
+        },
+        {
+          "src": "assets/img/placeholder/project-05-2.svg",
+          "shape": "square",
+          "alt": ""
+        },
+        {
+          "src": "assets/img/placeholder/project-05-3.svg",
+          "shape": "square",
+          "alt": ""
+        },
+        {
+          "src": "assets/img/placeholder/project-05-4.svg",
+          "shape": "wide",
+          "alt": ""
+        }
+      ]
+    },
+    {
+      "slug": "project-06",
+      "title": "Project 06",
+      "tagline": "Web Experience",
+      "year": "2024",
+      "accent": "#009E8E",
+      "cover": {
+        "src": "assets/img/placeholder/project-06-cover.svg",
+        "shape": "video",
+        "alt": "Project 06 cover"
+      },
+      "overview": "A short introduction to this project: the brief, the idea behind it and what it became. Replace this paragraph in content.json with the real story of the work, the people involved and the result.",
+      "client": "Client Name",
+      "deliverables": [
+        "Web Design",
+        "UI"
+      ],
+      "role": "Design",
+      "gallery": [
+        {
+          "src": "assets/img/placeholder/project-06-1.svg",
+          "shape": "wide",
+          "alt": ""
+        },
+        {
+          "src": "assets/img/placeholder/project-06-2.svg",
+          "shape": "square",
+          "alt": ""
+        },
+        {
+          "src": "assets/img/placeholder/project-06-3.svg",
+          "shape": "square",
+          "alt": ""
+        },
+        {
+          "src": "assets/img/placeholder/project-06-4.svg",
+          "shape": "wide",
+          "alt": ""
+        }
+      ]
+    },
+    {
+      "slug": "project-07",
+      "title": "Project 07",
+      "tagline": "Typography",
+      "year": "2023",
+      "accent": "#F2358D",
+      "cover": {
+        "src": "assets/img/placeholder/project-07-cover.svg",
+        "shape": "landscape",
+        "alt": "Project 07 cover"
+      },
+      "overview": "A short introduction to this project: the brief, the idea behind it and what it became. Replace this paragraph in content.json with the real story of the work, the people involved and the result.",
+      "client": "Client Name",
+      "deliverables": [
+        "Type Design"
+      ],
+      "role": "Design",
+      "gallery": [
+        {
+          "src": "assets/img/placeholder/project-07-1.svg",
+          "shape": "wide",
+          "alt": ""
+        },
+        {
+          "src": "assets/img/placeholder/project-07-2.svg",
+          "shape": "square",
+          "alt": ""
+        },
+        {
+          "src": "assets/img/placeholder/project-07-3.svg",
+          "shape": "square",
+          "alt": ""
+        },
+        {
+          "src": "assets/img/placeholder/project-07-4.svg",
+          "shape": "wide",
+          "alt": ""
+        }
+      ]
+    },
+    {
+      "slug": "project-08",
+      "title": "Project 08",
+      "tagline": "Motion",
+      "year": "2023",
+      "accent": "#1E1E1E",
+      "cover": {
+        "src": "assets/img/placeholder/project-08-cover.svg",
+        "shape": "landscape",
+        "alt": "Project 08 cover"
+      },
+      "overview": "A short introduction to this project: the brief, the idea behind it and what it became. Replace this paragraph in content.json with the real story of the work, the people involved and the result.",
+      "client": "Client Name",
+      "deliverables": [
+        "Motion",
+        "Video"
+      ],
+      "role": "Design",
+      "gallery": [
+        {
+          "src": "assets/img/placeholder/project-08-1.svg",
+          "shape": "wide",
+          "alt": ""
+        },
+        {
+          "src": "assets/img/placeholder/project-08-2.svg",
+          "shape": "square",
+          "alt": ""
+        },
+        {
+          "src": "assets/img/placeholder/project-08-3.svg",
+          "shape": "square",
+          "alt": ""
+        },
+        {
+          "src": "assets/img/placeholder/project-08-4.svg",
+          "shape": "wide",
+          "alt": ""
+        }
+      ]
+    },
+    {
+      "slug": "project-09",
+      "title": "Project 09",
+      "tagline": "Exhibition",
+      "year": "2022",
+      "accent": "#D98200",
+      "cover": {
+        "src": "assets/img/placeholder/project-09-cover.svg",
+        "shape": "a4",
+        "alt": "Project 09 cover"
+      },
+      "overview": "A short introduction to this project: the brief, the idea behind it and what it became. Replace this paragraph in content.json with the real story of the work, the people involved and the result.",
+      "client": "Client Name",
+      "deliverables": [
+        "Exhibition",
+        "Signage"
+      ],
+      "role": "Design",
+      "gallery": [
+        {
+          "src": "assets/img/placeholder/project-09-1.svg",
+          "shape": "wide",
+          "alt": ""
+        },
+        {
+          "src": "assets/img/placeholder/project-09-2.svg",
+          "shape": "square",
+          "alt": ""
+        },
+        {
+          "src": "assets/img/placeholder/project-09-3.svg",
+          "shape": "square",
+          "alt": ""
+        },
+        {
+          "src": "assets/img/placeholder/project-09-4.svg",
+          "shape": "wide",
+          "alt": ""
+        }
+      ]
+    },
+    {
+      "slug": "project-10",
+      "title": "Project 10",
+      "tagline": "Illustration",
+      "year": "2022",
+      "accent": "#3D5A73",
+      "cover": {
+        "src": "assets/img/placeholder/project-10-cover.svg",
+        "shape": "landscape",
+        "alt": "Project 10 cover"
+      },
+      "overview": "A short introduction to this project: the brief, the idea behind it and what it became. Replace this paragraph in content.json with the real story of the work, the people involved and the result.",
+      "client": "Client Name",
+      "deliverables": [
+        "Illustration"
+      ],
+      "role": "Design",
+      "gallery": [
+        {
+          "src": "assets/img/placeholder/project-10-1.svg",
+          "shape": "wide",
+          "alt": ""
+        },
+        {
+          "src": "assets/img/placeholder/project-10-2.svg",
+          "shape": "square",
+          "alt": ""
+        },
+        {
+          "src": "assets/img/placeholder/project-10-3.svg",
+          "shape": "square",
+          "alt": ""
+        },
+        {
+          "src": "assets/img/placeholder/project-10-4.svg",
+          "shape": "wide",
+          "alt": ""
+        }
+      ]
+    },
+    {
+      "slug": "project-11",
+      "title": "Project 11",
+      "tagline": "Art Direction",
+      "year": "2021",
+      "accent": "#FF2E31",
+      "cover": {
+        "src": "assets/img/placeholder/project-11-cover.svg",
+        "shape": "landscape",
+        "alt": "Project 11 cover"
+      },
+      "overview": "A short introduction to this project: the brief, the idea behind it and what it became. Replace this paragraph in content.json with the real story of the work, the people involved and the result.",
+      "client": "Client Name",
+      "deliverables": [
+        "Art Direction",
+        "Photography"
+      ],
+      "role": "Design",
+      "gallery": [
+        {
+          "src": "assets/img/placeholder/project-11-1.svg",
+          "shape": "wide",
+          "alt": ""
+        },
+        {
+          "src": "assets/img/placeholder/project-11-2.svg",
+          "shape": "square",
+          "alt": ""
+        },
+        {
+          "src": "assets/img/placeholder/project-11-3.svg",
+          "shape": "square",
+          "alt": ""
+        },
+        {
+          "src": "assets/img/placeholder/project-11-4.svg",
+          "shape": "wide",
+          "alt": ""
+        }
+      ]
+    }
+  ],
+  "home": [
+    {
+      "type": "pair",
+      "items": [
+        "project-01",
+        "project-02"
+      ],
+      "ratio": "641 / 725"
+    },
+    {
+      "type": "single",
+      "item": "project-03",
+      "ratio": "16 / 9"
+    },
+    {
+      "type": "pair",
+      "items": [
+        "project-04",
+        "project-05"
+      ],
+      "ratio": "641 / 453"
+    },
+    {
+      "type": "single",
+      "item": "project-06",
+      "ratio": "16 / 9"
+    },
+    {
+      "type": "about"
+    },
+    {
+      "type": "pair",
+      "items": [
+        "project-07",
+        "project-08"
+      ],
+      "ratio": "641 / 453"
+    },
+    {
+      "type": "single",
+      "item": "project-09",
+      "ratio": "1329 / 940"
+    },
+    {
+      "type": "pair",
+      "items": [
+        "project-10",
+        "project-11"
+      ],
+      "ratio": "641 / 453"
+    }
+  ],
+  "contact": {
+    "heading": "Open to new projects, collaborations and conversations.",
+    "links": [
+      {
+        "label": "Behance",
+        "url": "#"
+      },
+      {
+        "label": "LinkedIn",
+        "url": "#"
+      },
+      {
+        "label": "Instagram",
+        "url": "#"
+      }
+    ],
+    "email": "hello@example.com",
+    "phone": "+82 10 0000 0000"
+  }
+}

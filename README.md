@@ -1,3 +1,49 @@
-# Hyeri Portfolio
+# Hyeri Kim — Portfolio
 
-혜리 포트폴리오
+빠르고 가벼운 정적 포트폴리오 사이트예요. 프레임워크 없이 HTML·CSS·JS만 쓰고, 빌드는 Python 기본 기능만으로 돌아가서 따로 설치할 게 없어요.
+
+- 라이브 주소: https://hyuck9859-web.github.io/hyeri-portfolio/
+- `main` 브랜치에 푸시하면 GitHub Actions가 자동으로 빌드하고 배포합니다.
+
+## 내용 수정하기
+
+텍스트, 프로젝트, 링크는 모두 **`content.json`** 한 파일에 있어요.
+
+| 항목 | 위치 |
+| --- | --- |
+| 상단 바 (직함 / 연도 / 핸들) | `header` |
+| 로고 아래 두 줄 소개 | `hero.subtitle` |
+| 소개 문단, 스킬·툴 목록 | `about` |
+| 프로젝트 (제목, 분류, 연도, 강조색, 설명, 이미지) | `projects` |
+| 홈 화면 카드 배치 | `home` (`pair` = 두 칸, `single` = 한 칸, `about` = 소개 박스) |
+| 하단 연락처, SNS 링크 | `contact` |
+
+### 이미지·영상 바꾸기
+
+1. 파일을 `assets/img/` 아래에 넣어요 (예: `assets/img/project-01/cover.webp`).
+2. `content.json`의 해당 `src`를 그 경로로 바꿔요.
+3. 영상(`.mp4`, `.webm`)도 바로 쓸 수 있어요. 화면에 보일 때만 불러와서 재생해요. `poster`에 대표 이미지를 지정해 주세요.
+
+팁: 이미지는 가로 2000px 안팎의 **WebP**로 저장하면 화질 대비 용량이 가장 작아요.
+지금 들어 있는 `assets/img/placeholder/` 그림은 자리를 채우는 임시 그래픽이에요.
+
+## 로컬에서 미리보기
+
+```powershell
+python build.py --serve
+```
+
+브라우저에서 http://localhost:4321 을 열면 됩니다.
+
+## 파일 구조
+
+```
+content.json            ← 사이트 내용 (여기만 고치면 됨)
+build.py                ← content.json → dist/ 정적 페이지 생성
+assets/css/style.css    ← 스타일 (빌드 때 HTML 안에 인라인)
+assets/js/main.js       ← 인트로, 스크롤 등장, 영상 지연 로딩
+assets/img/             ← 이미지·영상
+tools/make_logo.py      ← HYERI KIM 로고 글자 생성기
+tools/make_placeholders.py ← 임시 그래픽 생성기
+.github/workflows/      ← 자동 배포
+```
