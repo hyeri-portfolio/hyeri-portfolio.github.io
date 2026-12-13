@@ -6,7 +6,13 @@
   const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
   const splash = root.classList.contains("splash");
   const scrollTimeline = CSS.supports && CSS.supports("animation-timeline: view()");
-  const SPLASH_GROW = 2700; // ms after navigation start, keep in sync with style.css
+  const SPLASH_GROW = 2700; // ms after the splash starts, keep in sync with style.css
+  // The splash clock starts once the tab is visible (HEAD_SCRIPT in build.py sets data-s0).
+  const onSplash = (fn) =>
+    root.dataset.s0
+      ? fn(+root.dataset.s0)
+      : doc.addEventListener("splash:start", () => fn(+root.dataset.s0), { once: true });
+  const splashTime = () => (root.dataset.s0 ? performance.now() - root.dataset.s0 : 0);
 
   /* ---- Splash: the small logo follows the cursor until it grows into place */
   if (splash && finePointer) {
@@ -19,7 +25,7 @@
     let raf = 0;
     const follow = () => {
       raf = 0;
-      if (performance.now() > SPLASH_GROW) return;
+      if (splashTime() > SPLASH_GROW) return;
       cx += (tx - cx) * 0.12;
       cy += (ty - cy) * 0.12;
       logo.style.setProperty("--sx", cx + "px");
@@ -27,7 +33,7 @@
       if (Math.abs(tx - cx) + Math.abs(ty - cy) > 0.2) raf = requestAnimationFrame(follow);
     };
     const onMove = (e) => {
-      if (performance.now() > SPLASH_GROW) return removeEventListener("pointermove", onMove);
+      if (splashTime() > SPLASH_GROW) return removeEventListener("pointermove", onMove);
       tx = e.clientX - w / 2 - bx;
       ty = e.clientY - h / 2 - by;
       if (!raf) raf = requestAnimationFrame(follow);
@@ -43,7 +49,8 @@
     const glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+=/<>";
     const blank = (s) => s.replace(/[^\s]/g, " ");
     lines.forEach((l, i) => (l.textContent = blank(finals[i])));
-    const start = Math.max(performance.now(), splash ? 3100 : 1000);
+    let start = splash ? Infinity : Math.max(performance.now(), 1000);
+    if (splash) onSplash((s0) => (start = s0 + 3100));
     const dur = 900;
     const tick = (now) => {
       if (now < start) return requestAnimationFrame(tick);
@@ -90,7 +97,7 @@
     targets.forEach((el) => el.classList.contains("is-in") || io.observe(el));
   };
   if (!reduce && "IntersectionObserver" in window) {
-    if (splash) setTimeout(startReveal, Math.max(0, 3100 - performance.now()));
+    if (splash) onSplash((s0) => setTimeout(startReveal, Math.max(0, s0 + 3100 - performance.now())));
     else startReveal();
   }
 
@@ -152,6 +159,113 @@
       { passive: true }
     );
     doc.addEventListener("mouseout", (e) => e.relatedTarget || dot.classList.remove("is-on"));
+  }
+
+  /* ---- Colour controller: try another accent colour live ---------------- */
+  if (root.dataset.tune) tune();
+
+  function tune() {
+    const KEY = "hk-accent";
+    const OPEN = "hk-tune-open";
+    const norm = (v) => {
+      v = String(v || "").trim().replace(/^#?/, "#");
+      if (/^#[0-9a-f]{3}$/i.test(v)) v = "#" + [...v.slice(1)].map((c) => c + c).join("");
+      return /^#[0-9a-f]{6}$/i.test(v) ? v.toUpperCase() : null;
+    };
+    const def = norm(root.dataset.tune) || "#FF2E31";
+    const presets = [def, "#FF6A13", "#F2B705", "#18A84B", "#2E5BFF", "#7B3FF2", "#FF4FA3", "#0A0A0A"]
+      .filter((c, i, a) => a.indexOf(c) === i)
+      .slice(0, 8);
+    const ownColour = doc.querySelector(".page[style]"); // a project page with its own colour
+    const theme = doc.querySelector('meta[name="theme-color"]');
+    const icon = doc.querySelector('link[rel="icon"]');
+    const iconHref = icon && icon.href;
+    let iconSvg = null, iconTimer = 0;
+    let current = norm(root.style.getPropertyValue("--accent")) || def;
+
+    const box = doc.createElement("div");
+    box.className = "tune";
+    box.setAttribute("role", "group");
+    box.setAttribute("aria-label", "Accent colour");
+    box.innerHTML =
+      `<div class="tune__panel" id="tune-panel">` +
+      `<div class="tune__head"><span>Accent colour</span><button type="button" class="tune__reset">Reset</button></div>` +
+      `<div class="tune__swatches">${presets
+        .map((c) => `<button type="button" class="tune__sw" style="--c:${c}" data-c="${c}" aria-label="${c}"></button>`)
+        .join("")}</div>` +
+      `<div class="tune__row"><label class="tune__pick" title="Pick any colour"><input type="color" aria-label="Pick any colour"></label>` +
+      `<input class="tune__hex" type="text" inputmode="text" maxlength="7" spellcheck="false" autocomplete="off" aria-label="Hex colour">` +
+      `<button type="button" class="tune__copy">Copy</button></div></div>` +
+      `<button type="button" class="tune__toggle" aria-controls="tune-panel"><i></i><span></span></button>`;
+    doc.body.appendChild(box);
+
+    const $ = (sel) => box.querySelector(sel);
+    const picker = $('input[type="color"]');
+    const hex = $(".tune__hex");
+    const label = $(".tune__toggle span");
+    const toggle = $(".tune__toggle");
+    const swatches = [...box.querySelectorAll(".tune__sw")];
+
+    const setIcon = (c) => {
+      if (!icon) return;
+      clearTimeout(iconTimer);
+      iconTimer = setTimeout(async () => {
+        if (c === def) return (icon.href = iconHref);
+        try {
+          iconSvg = iconSvg || (await fetch(iconHref).then((r) => r.text()));
+          icon.href = "data:image/svg+xml," + encodeURIComponent(iconSvg.replace(/#[0-9a-f]{6}/i, c));
+        } catch {}
+      }, 150);
+    };
+
+    const apply = (c, { save = true, typing = false } = {}) => {
+      current = c;
+      root.style.setProperty("--accent", c);
+      if (theme && !ownColour) theme.content = c;
+      label.textContent = c;
+      picker.value = c.toLowerCase();
+      if (!typing) hex.value = c;
+      swatches.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.c === c)));
+      setIcon(c);
+      if (save) {
+        try {
+          c === def ? localStorage.removeItem(KEY) : localStorage.setItem(KEY, c);
+        } catch {}
+      }
+    };
+
+    const open = (on) => {
+      box.classList.toggle("is-open", on);
+      toggle.setAttribute("aria-expanded", String(on));
+      toggle.setAttribute("aria-label", on ? "Hide colour controls" : "Show colour controls");
+      try { localStorage.setItem(OPEN, on ? "1" : "0"); } catch {}
+    };
+
+    let stored = null;
+    try { stored = localStorage.getItem(OPEN); } catch {}
+    open(stored ? stored === "1" : innerWidth >= 810);
+    apply(current, { save: false });
+
+    toggle.addEventListener("click", () => open(!box.classList.contains("is-open")));
+    swatches.forEach((b) => b.addEventListener("click", () => apply(b.dataset.c)));
+    picker.addEventListener("input", () => apply(norm(picker.value)));
+    hex.addEventListener("input", () => {
+      const c = norm(hex.value);
+      if (c) apply(c, { typing: true });
+    });
+    hex.addEventListener("blur", () => (hex.value = current));
+    hex.addEventListener("keydown", (e) => e.key === "Enter" && hex.blur());
+    $(".tune__reset").addEventListener("click", () => apply(def));
+    const copy = $(".tune__copy");
+    copy.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(current);
+        copy.textContent = "Copied";
+      } catch {
+        hex.select();
+      }
+      setTimeout(() => (copy.textContent = "Copy"), 1200);
+    });
   }
 
   /* ---- WebGL: images flare outward as they reach the bottom of the screen */

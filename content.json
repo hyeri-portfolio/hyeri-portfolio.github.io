@@ -4,7 +4,8 @@
     "description": "Portfolio of Hyeri Kim, designer. Selected works in brand identity, editorial, packaging and digital design.",
     "url": "https://hyeri-portfolio.github.io/",
     "lang": "en",
-    "accent": "#FF2E31"
+    "accent": "#FF2E31",
+    "colorControl": true
   },
   "header": {
     "left": "Designer",

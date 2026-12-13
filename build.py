@@ -49,20 +49,27 @@ def minify_js(js: str) -> str:
     return "\n".join(ln for ln in lines if ln and not ln.startswith("/*") and not ln.startswith("//"))
 
 
-# Runs in <head> before first paint. Decides whether the home page plays the
-# splash (direct visits and reloads; not when arriving from another page of the
-# site) and blocks scrolling while it plays.
+# Runs in <head> before first paint.
+# - applies an accent colour picked with the colour controller (data-tune)
+# - home page: plays the splash on every load except history back/forward, and
+#   holds it until the tab is actually visible (links opened in a background tab)
+# - blocks scrolling while the splash plays; main.js reads the start time (data-s0)
 HEAD_SCRIPT = (
-    "(function(){var d=document.documentElement;d.classList.add('js');"
-    "if(d.dataset.page!=='home')return;"
-    "if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;"
-    "var r=document.referrer;if(r&&r.indexOf(location.origin)===0&&r.split('#')[0]!==location.href.split('#')[0])return;"
-    "d.classList.add('splash');"
-    "if('scrollRestoration' in history)history.scrollRestoration='manual';scrollTo(0,0);"
+    "(function(){var d=document.documentElement,D=document;d.classList.add('js');"
+    "if(d.hasAttribute('data-tune'))try{var a=localStorage.getItem('hk-accent');"
+    "if(/^#[0-9a-f]{6}$/i.test(a||''))d.style.setProperty('--accent',a)}catch(e){}"
+    "if(d.dataset.page!=='home'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;"
+    "var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];"
+    "if(n&&n.type==='back_forward')return;"
+    "d.classList.add('splash');var h='scrollRestoration' in history;if(h)history.scrollRestoration='manual';scrollTo(0,0);"
     "var k={32:1,33:1,34:1,35:1,36:1,38:1,40:1},o={passive:false},ev=['wheel','touchmove','keydown'];"
     "function s(e){if(e.type!=='keydown'||k[e.keyCode])e.preventDefault()}"
     "ev.forEach(function(t){addEventListener(t,s,o)});"
-    "setTimeout(function(){ev.forEach(function(t){removeEventListener(t,s,o)})},2750)})();"
+    "function go(){d.classList.remove('splash-wait');d.dataset.s0=performance.now();D.dispatchEvent(new Event('splash:start'));"
+    "setTimeout(function(){ev.forEach(function(t){removeEventListener(t,s,o)});if(h)history.scrollRestoration='auto'},2750)}"
+    "if(D.visibilityState==='hidden'){d.classList.add('splash-wait');"
+    "D.addEventListener('visibilitychange',function v(){if(D.visibilityState!=='hidden'){D.removeEventListener('visibilitychange',v);go()}})}"
+    "else go()})();"
 )
 
 # Runs right after the logo is parsed: works out where the small splash logo
@@ -180,8 +187,12 @@ def document(*, title: str, description: str, accent: str, body: str, prefix: st
             og.append(f'<meta property="og:image:width" content="{OG_SIZE[0]}">')
             og.append(f'<meta property="og:image:height" content="{OG_SIZE[1]}">')
         og.append(f'<meta property="og:image:alt" content="{e(site.get("title", title))}">')
+    site_accent = site.get("accent", "#FF2E31")
+    tune = f' data-tune="{e(site_accent)}"' if site.get("colorControl") else ""
+    # pages in the site colour follow the colour controller; a project with its own colour keeps it
+    own = "" if accent.lower() == site_accent.lower() else f' style="--accent:{e(accent)}"'
     return f"""<!doctype html>
-<html lang="{e(site.get('lang', 'en'))}" data-page="{page}">
+<html lang="{e(site.get('lang', 'en'))}" data-page="{page}" style="--accent:{e(site_accent)}"{tune}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -199,7 +210,7 @@ def document(*, title: str, description: str, accent: str, body: str, prefix: st
 <script src="{prefix}assets/main.js" defer></script>
 </head>
 <body>
-<div class="page" style="--accent:{e(accent)}">
+<div class="page"{own}>
 {body}
 </div>
 </body>
