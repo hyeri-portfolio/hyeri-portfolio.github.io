@@ -2,7 +2,7 @@
 
 빠르고 가벼운 정적 포트폴리오 사이트예요. 프레임워크 없이 HTML·CSS·JS만 쓰고, 빌드는 Python 기본 기능만으로 돌아가서 따로 설치할 게 없어요.
 
-- 라이브 주소: https://hyuck9859-web.github.io/hyeri-portfolio/
+- 라이브 주소: https://hyeri-portfolio.github.io/
 - `main` 브랜치에 푸시하면 GitHub Actions가 자동으로 빌드하고 배포합니다.
 
 ## 내용 수정하기
