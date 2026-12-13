@@ -1,499 +1,1678 @@
 {
   "site": {
-    "title": "Hyeri Kim — Portfolio",
-    "description": "Portfolio of Hyeri Kim, designer. Selected works in brand identity, editorial, packaging and digital design.",
+    "title": "Hyeri Kim — Art Director + AI Director",
+    "description": "Portfolio of Hyeri Kim, advertising art director and AI creative director — integrated campaigns for Jongga, Paris Baguette, Bravo Cone, Chungjeongwon, StyleShare and JUNGSAEMMOOL, and AI campaigns made with generative tools.",
     "url": "https://hyeri-portfolio.github.io/",
     "lang": "en",
     "accent": "#FF2E31",
     "colorControl": true
   },
   "header": {
-    "left": "Designer",
+    "left": "Art Director + AI Director",
     "center": "2026",
-    "right": "@hyeri.kim",
-    "rightUrl": "#"
+    "right": "Contact"
   },
   "hero": {
     "name": "Hyeri Kim",
     "subtitle": [
-      "Designer & visual storyteller",
-      "Selected works 2021—2026"
+      "(Art Director) + (Ai Director)",
+      "Selected works 2021—2025"
     ]
   },
   "about": {
-    "text": "I'm Hyeri Kim, a designer shaping brand identities, editorial pieces and digital experiences. I care about bold ideas, clear structure and the small details that make a piece of work feel alive.",
+    "text": "I believe the roles of an Advertising Art Director and an AI Creative Director are not so different. In a rapidly changing landscape, the era calls for an AI Creative Director — one who elevates speed, quality, and scalability of creativity simultaneously, moving beyond the traditional Art Director.",
     "lists": [
       {
-        "title": "Skills",
+        "title": "Concepting",
         "items": [
-          "Brand Identity",
-          "Editorial",
-          "Packaging",
-          "Motion Design",
-          "Web Design",
-          "Art Direction"
+          "Defining precise target audiences, objectives, and creative concepts"
         ]
       },
       {
-        "title": "Tools",
+        "title": "Quality Control",
         "items": [
-          "Figma",
-          "Illustrator",
-          "Photoshop",
-          "InDesign",
-          "After Effects",
-          "Blender"
+          "Continuously reviewing goals and quality benchmarks throughout production"
+        ]
+      },
+      {
+        "title": "Realism",
+        "items": [
+          "Applying advertising production expertise to the AI process — minimizing AI's artificial feel to achieve a mood and vitality close to real-life photography"
+        ]
+      },
+      {
+        "title": "Experience",
+        "items": [
+          "Directed visual asset production for on-site & digital activations.",
+          "Led on-site VMD strategy and spatial concept directing.",
+          "Spearheaded K-POP artist (SEVENTEEN) IP integration across digital and physical touchpoints."
         ]
       }
     ]
   },
   "projects": [
     {
-      "slug": "project-01",
-      "title": "Project 01",
-      "tagline": "Brand Identity",
-      "year": "2026",
-      "accent": "#FF2E31",
-      "cover": {
-        "src": "assets/img/placeholder/project-01-cover.svg",
-        "shape": "tall",
-        "alt": "Project 01 cover"
-      },
-      "overview": "A short introduction to this project: the brief, the idea behind it and what it became. Replace this paragraph in content.json with the real story of the work, the people involved and the result.",
-      "client": "Client Name",
-      "deliverables": [
-        "Branding",
-        "Visual Identity"
-      ],
-      "role": "Design",
-      "gallery": [
-        {
-          "src": "assets/img/placeholder/project-01-1.svg",
-          "shape": "wide",
-          "alt": ""
-        },
-        {
-          "src": "assets/img/placeholder/project-01-2.svg",
-          "shape": "square",
-          "alt": ""
-        },
-        {
-          "src": "assets/img/placeholder/project-01-3.svg",
-          "shape": "square",
-          "alt": ""
-        },
-        {
-          "src": "assets/img/placeholder/project-01-4.svg",
-          "shape": "wide",
-          "alt": ""
-        }
-      ]
-    },
-    {
-      "slug": "project-02",
-      "title": "Project 02",
-      "tagline": "Packaging",
-      "year": "2026",
-      "accent": "#18A84B",
-      "cover": {
-        "src": "assets/img/placeholder/project-02-cover.svg",
-        "shape": "tall",
-        "alt": "Project 02 cover"
-      },
-      "overview": "A short introduction to this project: the brief, the idea behind it and what it became. Replace this paragraph in content.json with the real story of the work, the people involved and the result.",
-      "client": "Client Name",
-      "deliverables": [
-        "Packaging",
-        "Branding"
-      ],
-      "role": "Design",
-      "gallery": [
-        {
-          "src": "assets/img/placeholder/project-02-1.svg",
-          "shape": "wide",
-          "alt": ""
-        },
-        {
-          "src": "assets/img/placeholder/project-02-2.svg",
-          "shape": "square",
-          "alt": ""
-        },
-        {
-          "src": "assets/img/placeholder/project-02-3.svg",
-          "shape": "square",
-          "alt": ""
-        },
-        {
-          "src": "assets/img/placeholder/project-02-4.svg",
-          "shape": "wide",
-          "alt": ""
-        }
-      ]
-    },
-    {
-      "slug": "project-03",
-      "title": "Project 03",
-      "tagline": "Campaign",
+      "slug": "bettermeal",
+      "title": "BetterMeal",
+      "tag": "AI Mood Film",
       "year": "2025",
-      "accent": "#2E5BFF",
       "cover": {
-        "src": "assets/img/placeholder/project-03-cover.svg",
-        "shape": "video",
-        "alt": "Project 03 cover"
+        "src": "assets/img/work/bettermeal/01.webp",
+        "w": 1920,
+        "h": 1080,
+        "alt": "BetterMeal mood film — woman with a drink outside a café"
       },
-      "overview": "A short introduction to this project: the brief, the idea behind it and what it became. Replace this paragraph in content.json with the real story of the work, the people involved and the result.",
-      "client": "Client Name",
-      "deliverables": [
-        "Campaign",
-        "Photography"
+      "hero": {
+        "src": "assets/img/work/bettermeal/02.webp",
+        "w": 1920,
+        "h": 1080,
+        "alt": "BetterMeal mood film — woman walking a dog down a city street"
+      },
+      "overview": "A mood film for the protein powder BetterMeal, made for the 2025 Trend-i Generative AI Campaign — produced directly using generative AI tools by myself.",
+      "meta": [
+        [
+          "Client",
+          "BetterMeal"
+        ],
+        [
+          "Year",
+          "2025"
+        ],
+        [
+          "Campaign",
+          "2025 Trend-i Generative AI Campaign"
+        ],
+        [
+          "Category",
+          "AI Campaign — Mood Film"
+        ],
+        [
+          "Role",
+          "Directed end-to-end visual production (100%)"
+        ]
       ],
-      "role": "Design",
-      "gallery": [
+      "chapters": [
         {
-          "src": "assets/img/placeholder/project-03-1.svg",
-          "shape": "wide",
-          "alt": ""
-        },
-        {
-          "src": "assets/img/placeholder/project-03-2.svg",
-          "shape": "square",
-          "alt": ""
-        },
-        {
-          "src": "assets/img/placeholder/project-03-3.svg",
-          "shape": "square",
-          "alt": ""
-        },
-        {
-          "src": "assets/img/placeholder/project-03-4.svg",
-          "shape": "wide",
-          "alt": ""
+          "eyebrow": "2025 Trend-i Generative AI Campaign",
+          "title": "Protein Powder BetterMeal — Mood Film Production",
+          "role": "Directed end-to-end visual production (100%)",
+          "links": [
+            {
+              "label": "On Air",
+              "url": "https://www.instagram.com/reel/DNwa3Yw4nSq/"
+            }
+          ],
+          "cols": 2,
+          "media": [
+            {
+              "src": "assets/img/work/bettermeal/01.webp",
+              "w": 1920,
+              "h": 1080,
+              "alt": "BetterMeal mood film — still 1"
+            },
+            {
+              "src": "assets/img/work/bettermeal/02.webp",
+              "w": 1920,
+              "h": 1080,
+              "alt": "BetterMeal mood film — still 2"
+            },
+            {
+              "src": "assets/img/work/bettermeal/03.webp",
+              "w": 1920,
+              "h": 1080,
+              "alt": "BetterMeal mood film — still 3"
+            },
+            {
+              "src": "assets/img/work/bettermeal/04.webp",
+              "w": 1920,
+              "h": 1080,
+              "alt": "BetterMeal mood film — still 4"
+            },
+            {
+              "src": "assets/img/work/bettermeal/05.webp",
+              "w": 1920,
+              "h": 1080,
+              "alt": "BetterMeal mood film — still 5"
+            },
+            {
+              "src": "assets/img/work/bettermeal/06.webp",
+              "w": 1920,
+              "h": 1080,
+              "alt": "BetterMeal mood film — still 6"
+            },
+            {
+              "src": "assets/img/work/bettermeal/07.webp",
+              "w": 1920,
+              "h": 1080,
+              "alt": "BetterMeal mood film — still 7"
+            },
+            {
+              "src": "assets/img/work/bettermeal/08.webp",
+              "w": 1920,
+              "h": 1080,
+              "alt": "BetterMeal mood film — still 8"
+            }
+          ]
         }
       ]
     },
     {
-      "slug": "project-04",
-      "title": "Project 04",
-      "tagline": "Editorial",
+      "slug": "revive",
+      "title": "Revive Hand Cream",
+      "tag": "AI Mood Film",
       "year": "2025",
-      "accent": "#FF6A00",
       "cover": {
-        "src": "assets/img/placeholder/project-04-cover.svg",
-        "shape": "landscape",
-        "alt": "Project 04 cover"
+        "src": "assets/img/work/revive/04.webp",
+        "w": 1920,
+        "h": 1080,
+        "alt": "Revive Hand Cream mood film — applying the SPF 40 hand cream"
       },
-      "overview": "A short introduction to this project: the brief, the idea behind it and what it became. Replace this paragraph in content.json with the real story of the work, the people involved and the result.",
-      "client": "Client Name",
-      "deliverables": [
-        "Editorial",
-        "Layout"
+      "hero": {
+        "src": "assets/img/work/revive/01.webp",
+        "w": 1920,
+        "h": 1080,
+        "alt": "Revive Hand Cream mood film — the hand cream on a blue background"
+      },
+      "overview": "A mood film for Revive Hand Cream, made for the 2025 Trend-i Generative AI Campaign — produced directly using generative AI tools by myself.",
+      "meta": [
+        [
+          "Client",
+          "Revive"
+        ],
+        [
+          "Year",
+          "2025"
+        ],
+        [
+          "Campaign",
+          "2025 Trend-i Generative AI Campaign"
+        ],
+        [
+          "Category",
+          "AI Campaign — Mood Film"
+        ],
+        [
+          "Role",
+          "Directed end-to-end visual production (100%)"
+        ]
       ],
-      "role": "Design",
-      "gallery": [
+      "chapters": [
         {
-          "src": "assets/img/placeholder/project-04-1.svg",
-          "shape": "wide",
-          "alt": ""
-        },
-        {
-          "src": "assets/img/placeholder/project-04-2.svg",
-          "shape": "square",
-          "alt": ""
-        },
-        {
-          "src": "assets/img/placeholder/project-04-3.svg",
-          "shape": "square",
-          "alt": ""
-        },
-        {
-          "src": "assets/img/placeholder/project-04-4.svg",
-          "shape": "wide",
-          "alt": ""
+          "eyebrow": "2025 Trend-i Generative AI Campaign",
+          "title": "Revive Hand Cream — Mood Film Production",
+          "role": "Directed end-to-end visual production (100%)",
+          "cols": 2,
+          "media": [
+            {
+              "src": "assets/img/work/revive/01.webp",
+              "w": 1920,
+              "h": 1080,
+              "alt": "Revive Hand Cream mood film — still 1"
+            },
+            {
+              "src": "assets/img/work/revive/02.webp",
+              "w": 1920,
+              "h": 1080,
+              "alt": "Revive Hand Cream mood film — still 2"
+            },
+            {
+              "src": "assets/img/work/revive/03.webp",
+              "w": 1920,
+              "h": 1080,
+              "alt": "Revive Hand Cream mood film — still 3"
+            },
+            {
+              "src": "assets/img/work/revive/04.webp",
+              "w": 1920,
+              "h": 1080,
+              "alt": "Revive Hand Cream mood film — still 4"
+            },
+            {
+              "src": "assets/img/work/revive/05.webp",
+              "w": 1920,
+              "h": 1080,
+              "alt": "Revive Hand Cream mood film — still 5"
+            },
+            {
+              "src": "assets/img/work/revive/06.webp",
+              "w": 1920,
+              "h": 1080,
+              "alt": "Revive Hand Cream mood film — still 6"
+            },
+            {
+              "src": "assets/img/work/revive/07.webp",
+              "w": 1920,
+              "h": 1080,
+              "alt": "Revive Hand Cream mood film — still 7"
+            },
+            {
+              "src": "assets/img/work/revive/08.webp",
+              "w": 1920,
+              "h": 1080,
+              "alt": "Revive Hand Cream mood film — still 8"
+            }
+          ]
         }
       ]
     },
     {
-      "slug": "project-05",
-      "title": "Project 05",
-      "tagline": "Poster Series",
+      "slug": "paris-baguette-signature-cake",
+      "title": "Paris Baguette Signature Cake",
+      "tag": "AI Key Visual",
+      "year": "2025",
+      "cover": {
+        "src": "assets/img/work/paris-baguette-signature-cake/01.webp",
+        "w": 1282,
+        "h": 1951,
+        "alt": "Paris Baguette Signature Mango Cake key visual"
+      },
+      "hero": {
+        "src": "assets/img/work/paris-baguette-signature-cake/hero.webp",
+        "w": 2800,
+        "h": 977,
+        "alt": "Four Paris Baguette Signature Cake key visuals",
+        "ratio": "natural"
+      },
+      "overview": "Key visuals for Paris Baguette's signature cakes, made with generative Midjourney imagery for the 2025 Paris Baguette Brand Campaign Proposal — a proactive proposal, not an executed campaign.",
+      "meta": [
+        [
+          "Client",
+          "Paris Baguette"
+        ],
+        [
+          "Year",
+          "2025"
+        ],
+        [
+          "Campaign",
+          "2025 Paris Baguette Brand Campaign Proposal"
+        ],
+        [
+          "Category",
+          "AI Campaign — Key Visual"
+        ],
+        [
+          "Role",
+          "Generative Midjourney image creation & video editing (100%)"
+        ]
+      ],
+      "chapters": [
+        {
+          "eyebrow": "2025 Paris Baguette Brand Campaign Proposal",
+          "title": "Signature Cake — Key Visual Production",
+          "role": "Generative Midjourney image creation & video editing (100%)",
+          "notes": [
+            "This is a proactive proposal, not an executed campaign."
+          ],
+          "cols": 2,
+          "media": [
+            {
+              "src": "assets/img/work/paris-baguette-signature-cake/01.webp",
+              "w": 1282,
+              "h": 1951,
+              "alt": "Signature Mango Cake key visual with a model on a mango"
+            },
+            {
+              "src": "assets/img/work/paris-baguette-signature-cake/02.webp",
+              "w": 1236,
+              "h": 1744,
+              "alt": "Signature Mango Cake key visual in a green landscape"
+            },
+            {
+              "src": "assets/img/work/paris-baguette-signature-cake/03.webp",
+              "w": 890,
+              "h": 1256,
+              "alt": "Signature Grapefruit Cake key visual with a model on a grapefruit"
+            },
+            {
+              "src": "assets/img/work/paris-baguette-signature-cake/04.webp",
+              "w": 886,
+              "h": 1252,
+              "alt": "Signature Grapefruit Cake key visual in the clouds"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "inside-out-pride",
+      "title": "Inside Out 2 “Pride”",
+      "tag": "AI Shorts",
       "year": "2024",
-      "accent": "#8A55FF",
       "cover": {
-        "src": "assets/img/placeholder/project-05-cover.svg",
-        "shape": "landscape",
-        "alt": "Project 05 cover"
+        "src": "assets/img/work/inside-out-pride/02.webp",
+        "w": 1024,
+        "h": 1024,
+        "alt": "An imagined Inside Out 2 character, Pride, on a yellow background"
       },
-      "overview": "A short introduction to this project: the brief, the idea behind it and what it became. Replace this paragraph in content.json with the real story of the work, the people involved and the result.",
-      "client": "Client Name",
-      "deliverables": [
-        "Poster",
-        "Print"
+      "hero": {
+        "src": "assets/img/work/inside-out-pride/hero.webp",
+        "w": 2800,
+        "h": 1193,
+        "alt": "Four frames from the AiDEA YouTube Shorts",
+        "ratio": "natural"
+      },
+      "overview": "YouTube Shorts for my personal channel AiDEA, revealing an imagined Inside Out 2 character, “Pride” — Midjourney image creation and video editing done entirely by myself.",
+      "meta": [
+        [
+          "Client",
+          "AiDEA — personal YouTube project"
+        ],
+        [
+          "Year",
+          "2024"
+        ],
+        [
+          "Category",
+          "AI Campaign — Shorts"
+        ],
+        [
+          "Views",
+          "1.52M on YouTube Shorts"
+        ],
+        [
+          "Role",
+          "Generative Midjourney image creation & video editing (100%)"
+        ]
       ],
-      "role": "Design",
-      "gallery": [
+      "chapters": [
         {
-          "src": "assets/img/placeholder/project-05-1.svg",
-          "shape": "wide",
-          "alt": ""
-        },
-        {
-          "src": "assets/img/placeholder/project-05-2.svg",
-          "shape": "square",
-          "alt": ""
-        },
-        {
-          "src": "assets/img/placeholder/project-05-3.svg",
-          "shape": "square",
-          "alt": ""
-        },
-        {
-          "src": "assets/img/placeholder/project-05-4.svg",
-          "shape": "wide",
-          "alt": ""
+          "eyebrow": "2024 AiDEA Personal YouTube Project",
+          "title": "Shorts <Inside Out 2: Character “Pride”> — Video Production",
+          "highlight": "1.52M views on YouTube Shorts",
+          "role": "Generative Midjourney image creation & video editing (100%)",
+          "links": [
+            {
+              "label": "On Air",
+              "url": "https://youtube.com/shorts/lwP_R-lmPto"
+            }
+          ],
+          "cols": 4,
+          "media": [
+            {
+              "src": "assets/img/work/inside-out-pride/01.webp",
+              "w": 1024,
+              "h": 1024,
+              "alt": "Pride character study 1",
+              "span": 2
+            },
+            {
+              "src": "assets/img/work/inside-out-pride/02.webp",
+              "w": 1024,
+              "h": 1024,
+              "alt": "Pride character study 2",
+              "span": 2
+            },
+            {
+              "src": "assets/img/work/inside-out-pride/03.webp",
+              "w": 1024,
+              "h": 1024,
+              "alt": "Pride character study 3",
+              "span": 2
+            },
+            {
+              "src": "assets/img/work/inside-out-pride/04.webp",
+              "w": 1024,
+              "h": 1024,
+              "alt": "Pride character study 4",
+              "span": 2
+            },
+            {
+              "src": "assets/img/work/inside-out-pride/05.webp",
+              "w": 1080,
+              "h": 1920,
+              "alt": "Shorts frame 1"
+            },
+            {
+              "src": "assets/img/work/inside-out-pride/06.webp",
+              "w": 1080,
+              "h": 1920,
+              "alt": "Shorts frame 2"
+            },
+            {
+              "src": "assets/img/work/inside-out-pride/07.webp",
+              "w": 1080,
+              "h": 1920,
+              "alt": "Shorts frame 3"
+            },
+            {
+              "src": "assets/img/work/inside-out-pride/08.webp",
+              "w": 1080,
+              "h": 1920,
+              "alt": "Shorts frame 4"
+            },
+            {
+              "src": "assets/img/work/inside-out-pride/09.webp",
+              "w": 480,
+              "h": 1022,
+              "alt": "The Short on YouTube: 1.52M views",
+              "caption": "On YouTube — 1.52M views"
+            }
+          ]
         }
       ]
     },
     {
-      "slug": "project-06",
-      "title": "Project 06",
-      "tagline": "Web Experience",
-      "year": "2024",
-      "accent": "#009E8E",
+      "slug": "jongga",
+      "title": "Jongga",
+      "tag": "Rebranding Campaign",
+      "year": "2022—2024",
       "cover": {
-        "src": "assets/img/placeholder/project-06-cover.svg",
-        "shape": "video",
-        "alt": "Project 06 cover"
+        "src": "assets/img/work/jongga/hero.webp",
+        "w": 2800,
+        "h": 1889,
+        "alt": "Kimchi Blast Seoul pop-up — kimchi words on seven LED displays"
       },
-      "overview": "A short introduction to this project: the brief, the idea behind it and what it became. Replace this paragraph in content.json with the real story of the work, the people involved and the result.",
-      "client": "Client Name",
-      "deliverables": [
-        "Web Design",
-        "UI"
+      "overview": "A three-year rebranding campaign for Jongga, Korea's No.1 kimchi brand — films with ambassador Hoshi, the Kimchi Blast Seoul pop-up, a New York Times Square billboard, in-store VMD and the brand's own SNS channel, across TVC, Digital and OOH.",
+      "meta": [
+        [
+          "Client",
+          "Jongga"
+        ],
+        [
+          "Year",
+          "2022—2024"
+        ],
+        [
+          "Campaign",
+          "Jongga Rebranding Campaign"
+        ],
+        [
+          "Category",
+          "Integrated IMC — TVC, Digital, OOH"
+        ],
+        [
+          "Role",
+          "Campaign film concepting & production\nVMD concept, copywriting & directing\nSNS channel concept"
+        ]
       ],
-      "role": "Design",
-      "gallery": [
+      "chapters": [
         {
-          "src": "assets/img/placeholder/project-06-1.svg",
-          "shape": "wide",
-          "alt": ""
+          "eyebrow": "2024 Jongga Rebranding Campaign",
+          "title": "[Jongga with Hoshi] Have You Ever Imagined This Kimchi?",
+          "blocks": [
+            {
+              "label": "Background",
+              "text": "Back in July 2024, a kimchi pop-up was held at Busan Gwangalli Beach. A campaign video was needed incorporating the new Kimchi Powder product."
+            },
+            {
+              "label": "Creative",
+              "text": "Featuring kimchi lover and ambassador Hoshi, a variety of new kimchi culinary experiences were expressed using kimchi powder as the key ingredient."
+            }
+          ],
+          "role": "Conceptualized and co-produced the campaign video",
+          "links": [
+            {
+              "label": "On Air",
+              "url": "https://www.youtube.com/watch?v=PwWTjRc3Les"
+            }
+          ],
+          "cols": 2,
+          "media": [
+            {
+              "src": "assets/img/work/jongga/01.webp",
+              "w": 1340,
+              "h": 749,
+              "alt": "Have You Ever Imagined This Kimchi? — still 1"
+            },
+            {
+              "src": "assets/img/work/jongga/02.webp",
+              "w": 1340,
+              "h": 749,
+              "alt": "Have You Ever Imagined This Kimchi? — still 2"
+            },
+            {
+              "src": "assets/img/work/jongga/03.webp",
+              "w": 1340,
+              "h": 749,
+              "alt": "Have You Ever Imagined This Kimchi? — still 3"
+            },
+            {
+              "src": "assets/img/work/jongga/04.webp",
+              "w": 1340,
+              "h": 749,
+              "alt": "Have You Ever Imagined This Kimchi? — still 4"
+            },
+            {
+              "src": "assets/img/work/jongga/05.webp",
+              "w": 1340,
+              "h": 749,
+              "alt": "Have You Ever Imagined This Kimchi? — still 5"
+            },
+            {
+              "src": "assets/img/work/jongga/06.webp",
+              "w": 1340,
+              "h": 749,
+              "alt": "Have You Ever Imagined This Kimchi? — still 6"
+            },
+            {
+              "src": "assets/img/work/jongga/07.webp",
+              "w": 1340,
+              "h": 749,
+              "alt": "Have You Ever Imagined This Kimchi? — still 7"
+            },
+            {
+              "src": "assets/img/work/jongga/08.webp",
+              "w": 1340,
+              "h": 749,
+              "alt": "Have You Ever Imagined This Kimchi? — still 8"
+            }
+          ]
         },
         {
-          "src": "assets/img/placeholder/project-06-2.svg",
-          "shape": "square",
-          "alt": ""
+          "eyebrow": "2023 Jongga Rebranding Campaign",
+          "title": "[Jongga with Hoshi] Kimchi is Jongga After All!",
+          "blocks": [
+            {
+              "label": "Background",
+              "text": "A manifesto film was needed — one that breaks stereotypes about kimchi using ambassador Hoshi, rather than a conventional kimchi commercial."
+            }
+          ],
+          "role": "Involved in video planning and production process",
+          "links": [
+            {
+              "label": "On Air",
+              "url": "https://www.youtube.com/watch?v=sajH_AQxYHc"
+            }
+          ],
+          "cols": 2,
+          "media": [
+            {
+              "src": "assets/img/work/jongga/09.webp",
+              "w": 1340,
+              "h": 750,
+              "alt": "Kimchi is Jongga After All! — still 1"
+            },
+            {
+              "src": "assets/img/work/jongga/10.webp",
+              "w": 1340,
+              "h": 747,
+              "alt": "Kimchi is Jongga After All! — still 2"
+            },
+            {
+              "src": "assets/img/work/jongga/11.webp",
+              "w": 1340,
+              "h": 749,
+              "alt": "Kimchi is Jongga After All! — still 3"
+            },
+            {
+              "src": "assets/img/work/jongga/12.webp",
+              "w": 1340,
+              "h": 748,
+              "alt": "Kimchi is Jongga After All! — still 4"
+            },
+            {
+              "src": "assets/img/work/jongga/13.webp",
+              "w": 1340,
+              "h": 747,
+              "alt": "Kimchi is Jongga After All! — still 5"
+            },
+            {
+              "src": "assets/img/work/jongga/14.webp",
+              "w": 1340,
+              "h": 744,
+              "alt": "Kimchi is Jongga After All! — still 6"
+            },
+            {
+              "src": "assets/img/work/jongga/15.webp",
+              "w": 1340,
+              "h": 750,
+              "alt": "Kimchi is Jongga After All! — still 7"
+            },
+            {
+              "src": "assets/img/work/jongga/16.webp",
+              "w": 1340,
+              "h": 749,
+              "alt": "Kimchi is Jongga After All! — still 8"
+            }
+          ]
         },
         {
-          "src": "assets/img/placeholder/project-06-3.svg",
-          "shape": "square",
-          "alt": ""
+          "eyebrow": "2023 Jongga Rebranding Campaign",
+          "title": "Jongga Kimchi Pop-up: Kimchi Blast Seoul Creative",
+          "blocks": [
+            {
+              "label": "Creative",
+              "text": "Considering the characteristics of 7 LED displays, key visuals were developed using kimchi's natural ingredients as patterns, rendered in a mandala technique."
+            }
+          ],
+          "role": "Involved in Globalization Zone video storyboard planning and production",
+          "cols": 2,
+          "media": [
+            {
+              "src": "assets/img/work/jongga/17.webp",
+              "w": 2000,
+              "h": 1349,
+              "alt": "Kimchi Blast Seoul — the Globalization Zone LED room",
+              "span": 2
+            },
+            {
+              "src": "assets/img/work/jongga/18.webp",
+              "w": 955,
+              "h": 534,
+              "alt": "Kimchi ingredient pattern 1"
+            },
+            {
+              "src": "assets/img/work/jongga/19.webp",
+              "w": 956,
+              "h": 536,
+              "alt": "Kimchi ingredient pattern 2"
+            },
+            {
+              "src": "assets/img/work/jongga/20.webp",
+              "w": 955,
+              "h": 534,
+              "alt": "Kimchi ingredient pattern 3"
+            },
+            {
+              "src": "assets/img/work/jongga/21.webp",
+              "w": 955,
+              "h": 536,
+              "alt": "Kimchi ingredient pattern 4"
+            }
+          ]
         },
         {
-          "src": "assets/img/placeholder/project-06-4.svg",
-          "shape": "wide",
-          "alt": ""
+          "eyebrow": "2022 Jongga Rebranding Campaign",
+          "title": "Global Ad Film — New York Times Square Billboard",
+          "blocks": [
+            {
+              "label": "Background",
+              "text": "Korea's No.1 kimchi brand Jongga's ad placement: New York Times Square billboard. A globally compelling advertisement was needed to capture attention at this iconic venue."
+            },
+            {
+              "label": "Creative",
+              "text": "Amplifying the first-bite reactions of foreigners trying kimchi, directed in B&W portrait slow-motion for maximum impact."
+            }
+          ],
+          "role": "Involved in global ad video planning and production process",
+          "links": [
+            {
+              "label": "On Air",
+              "url": "https://play.tvcf.co.kr/888128"
+            }
+          ],
+          "cols": 2,
+          "media": [
+            {
+              "src": "assets/img/work/jongga/22.webp",
+              "w": 1340,
+              "h": 748,
+              "alt": "Times Square film — still 1"
+            },
+            {
+              "src": "assets/img/work/jongga/23.webp",
+              "w": 1340,
+              "h": 746,
+              "alt": "Times Square film — still 2"
+            },
+            {
+              "src": "assets/img/work/jongga/24.webp",
+              "w": 1340,
+              "h": 750,
+              "alt": "Times Square film — still 3"
+            },
+            {
+              "src": "assets/img/work/jongga/25.webp",
+              "w": 1340,
+              "h": 749,
+              "alt": "Times Square film — still 4"
+            },
+            {
+              "src": "assets/img/work/jongga/27.webp",
+              "w": 1340,
+              "h": 749,
+              "alt": "Times Square film — still 5"
+            },
+            {
+              "src": "assets/img/work/jongga/28.webp",
+              "w": 1340,
+              "h": 749,
+              "alt": "Times Square film — still 6"
+            },
+            {
+              "src": "assets/img/work/jongga/29.webp",
+              "w": 1340,
+              "h": 749,
+              "alt": "Times Square film — still 7"
+            },
+            {
+              "src": "assets/img/work/jongga/30.webp",
+              "w": 1340,
+              "h": 750,
+              "alt": "Times Square film — still 8"
+            },
+            {
+              "src": "assets/img/work/jongga/26.webp",
+              "w": 275,
+              "h": 389,
+              "alt": "The Jongga film on the Times Square billboard",
+              "caption": "On air at Times Square, New York"
+            }
+          ]
+        },
+        {
+          "eyebrow": "2022 Jongga Rebranding Campaign",
+          "title": "In-Store VMD",
+          "blocks": [
+            {
+              "label": "KV Concept",
+              "text": "Hyperrealism technique preserving kimchi's natural texture, combined with the Jongga pattern as a design flourish to reinforce brand identity."
+            },
+            {
+              "label": "VMD Alt Copy Proposal",
+              "lines": [
+                "Contained Anew",
+                "Enjoy Anew",
+                "Another Name for Kimchi — Jongga"
+              ]
+            }
+          ],
+          "role": "VMD visual concept planning, copywriting & production directing",
+          "cols": 3,
+          "media": [
+            {
+              "src": "assets/img/work/jongga/31.webp",
+              "w": 457,
+              "h": 646,
+              "alt": "Jongga in-store VMD poster 1"
+            },
+            {
+              "src": "assets/img/work/jongga/32.webp",
+              "w": 457,
+              "h": 646,
+              "alt": "Jongga in-store VMD poster 2"
+            },
+            {
+              "src": "assets/img/work/jongga/33.webp",
+              "w": 457,
+              "h": 646,
+              "alt": "Jongga in-store VMD poster 3"
+            },
+            {
+              "src": "assets/img/work/jongga/34.webp",
+              "w": 457,
+              "h": 646,
+              "alt": "Jongga in-store VMD poster 4"
+            },
+            {
+              "src": "assets/img/work/jongga/35.webp",
+              "w": 457,
+              "h": 646,
+              "alt": "Jongga in-store VMD poster 5"
+            }
+          ]
+        },
+        {
+          "eyebrow": "2022 Jongga Rebranding Campaign",
+          "title": "Brand SNS Account Management @jongga.official",
+          "blocks": [
+            {
+              "label": "Channel Concept",
+              "lead": "A Jongga Rebranding Team Member's “a fan” Observation Diary",
+              "text": "The channel was conceptualized from the observer POV of a mysterious Jongga employee 'J', who fan-follows the newly joined Creative Director Hogon Haeil (virtual model) throughout the rebranding process."
+            }
+          ],
+          "highlight": "Conceptualized an 'employee POV' observation diary to organically engage fans",
+          "notes": [
+            "*Proposed the concept idea of fan-following Hogon Haeil."
+          ],
+          "role": "VMD visual concept planning, copywriting & production directing",
+          "links": [
+            {
+              "label": "Instagram",
+              "url": "https://www.instagram.com/jongga.official/"
+            }
+          ],
+          "cols": 1,
+          "media": [
+            {
+              "src": "assets/img/work/jongga/36.webp",
+              "w": 2000,
+              "h": 1643,
+              "alt": "The @jongga.official Instagram feed on three phones"
+            }
+          ]
         }
       ]
     },
     {
-      "slug": "project-07",
-      "title": "Project 07",
-      "tagline": "Typography",
+      "slug": "paris-baguette-tasty-match",
+      "title": "Paris Baguette Tasty Match",
+      "tag": "Sports Marketing",
+      "year": "2025",
+      "cover": {
+        "src": "assets/img/work/paris-baguette-tasty-match/01.webp",
+        "w": 631,
+        "h": 876,
+        "alt": "Tasty Match key visual: four players with bread and coffee"
+      },
+      "hero": {
+        "src": "assets/img/work/paris-baguette-tasty-match/01.webp",
+        "w": 631,
+        "h": 876,
+        "alt": "Tasty Match key visual: four players with bread and coffee",
+        "fit": "contain"
+      },
+      "overview": "A sports marketing sponsorship campaign to elevate Paris Baguette's global presence through MZ-targeted co-branding and media strategy, aiming to enhance brand image and drive sales growth.",
+      "meta": [
+        [
+          "Client",
+          "Paris Baguette"
+        ],
+        [
+          "Year",
+          "2025"
+        ],
+        [
+          "Campaign",
+          "2025 Paris Baguette Sports Marketing Sponsorship Campaign"
+        ],
+        [
+          "Partner",
+          "Tottenham Hotspur"
+        ],
+        [
+          "Role",
+          "Collaboration directing with illustrator & layout design"
+        ]
+      ],
+      "chapters": [
+        {
+          "eyebrow": "2025 Paris Baguette Sports Marketing",
+          "title": "Sponsorship Campaign",
+          "blocks": [
+            {
+              "label": "Background",
+              "text": "To elevate Paris Baguette's global presence through MZ-targeted Co-Branding and media strategy, aiming to enhance brand image and drive sales growth."
+            },
+            {
+              "label": "Creative",
+              "text": "Four players grabbed bread and coffee title lockup centered for visual impact."
+            }
+          ],
+          "role": "Collaboration directing with illustrator & layout design",
+          "cols": 2,
+          "media": [
+            {
+              "src": "assets/img/work/paris-baguette-tasty-match/01.webp",
+              "w": 631,
+              "h": 876,
+              "alt": "Tasty Match final key visual"
+            },
+            {
+              "src": "assets/img/work/paris-baguette-tasty-match/02.webp",
+              "w": 842,
+              "h": 1191,
+              "alt": "Tasty Match rough layout",
+              "caption": "Rough layout at proposal stage."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "bravo-cone",
+      "title": "Bravo Cone",
+      "tag": "Brand Campaign",
       "year": "2023",
-      "accent": "#F2358D",
       "cover": {
-        "src": "assets/img/placeholder/project-07-cover.svg",
-        "shape": "landscape",
-        "alt": "Project 07 cover"
+        "src": "assets/img/work/bravo-cone/01.webp",
+        "w": 2000,
+        "h": 1126,
+        "alt": "The Bravo Band with Boo Seungkwan in Hado-ri, Jeju",
+        "focus": "44% 50%"
       },
-      "overview": "A short introduction to this project: the brief, the idea behind it and what it became. Replace this paragraph in content.json with the real story of the work, the people involved and the result.",
-      "client": "Client Name",
-      "deliverables": [
-        "Type Design"
+      "hero": {
+        "src": "assets/img/work/bravo-cone/01.webp",
+        "w": 2000,
+        "h": 1126,
+        "alt": "The Bravo Band with Boo Seungkwan in Hado-ri, Jeju"
+      },
+      "overview": "Activating Bravo Cone's greatest asset, its CM jingle: SEVENTEEN's Boo Seungkwan and Jeju-born musicians formed the Bravo Band to perform the CM song in Hado-ri, Jeju's 'Boo' clan village.",
+      "meta": [
+        [
+          "Client",
+          "Bravo Cone"
+        ],
+        [
+          "Year",
+          "2023"
+        ],
+        [
+          "Campaign",
+          "Bravo Cone 2023 Brand Campaign"
+        ],
+        [
+          "Category",
+          "Brand Film"
+        ],
+        [
+          "Role",
+          "Involved in ad video visual planning and production process"
+        ]
       ],
-      "role": "Design",
-      "gallery": [
+      "chapters": [
         {
-          "src": "assets/img/placeholder/project-07-1.svg",
-          "shape": "wide",
-          "alt": ""
-        },
-        {
-          "src": "assets/img/placeholder/project-07-2.svg",
-          "shape": "square",
-          "alt": ""
-        },
-        {
-          "src": "assets/img/placeholder/project-07-3.svg",
-          "shape": "square",
-          "alt": ""
-        },
-        {
-          "src": "assets/img/placeholder/project-07-4.svg",
-          "shape": "wide",
-          "alt": ""
+          "eyebrow": "Bravo Cone 2023 Brand Campaign",
+          "title": "Bravo Band Sings the Bravo Cone CM Song",
+          "blocks": [
+            {
+              "label": "Background",
+              "text": "The brand's greatest asset — its CM jingle — needed to be activated to elevate Bravo Cone's brand standing."
+            },
+            {
+              "label": "Creative",
+              "text": "SEVENTEEN member Boo Seungkwan (surname 'Boo') + Jeju-born musicians, performing the Bravo Cone CM at Hado-ri, Jeju's 'Boo' clan village."
+            }
+          ],
+          "role": "Involved in ad video visual planning and production process",
+          "links": [
+            {
+              "label": "On Air",
+              "url": "https://www.youtube.com/watch?v=PqVGqFEJ1tM"
+            }
+          ],
+          "cols": 2,
+          "media": [
+            {
+              "src": "assets/img/work/bravo-cone/01.webp",
+              "w": 2000,
+              "h": 1126,
+              "alt": "Bravo Band key visual",
+              "span": 2
+            },
+            {
+              "src": "assets/img/work/bravo-cone/02.webp",
+              "w": 1341,
+              "h": 750,
+              "alt": "Bravo Band film — still 1"
+            },
+            {
+              "src": "assets/img/work/bravo-cone/03.webp",
+              "w": 1342,
+              "h": 748,
+              "alt": "Bravo Band film — still 2"
+            },
+            {
+              "src": "assets/img/work/bravo-cone/04.webp",
+              "w": 1340,
+              "h": 749,
+              "alt": "Bravo Band film — still 3"
+            },
+            {
+              "src": "assets/img/work/bravo-cone/05.webp",
+              "w": 1340,
+              "h": 750,
+              "alt": "Bravo Band film — still 4"
+            },
+            {
+              "src": "assets/img/work/bravo-cone/06.webp",
+              "w": 1340,
+              "h": 750,
+              "alt": "Bravo Band film — still 5"
+            },
+            {
+              "src": "assets/img/work/bravo-cone/07.webp",
+              "w": 1340,
+              "h": 750,
+              "alt": "Bravo Band film — still 6"
+            },
+            {
+              "src": "assets/img/work/bravo-cone/08.webp",
+              "w": 1340,
+              "h": 750,
+              "alt": "Bravo Band film — still 7"
+            },
+            {
+              "src": "assets/img/work/bravo-cone/09.webp",
+              "w": 1340,
+              "h": 749,
+              "alt": "Bravo Band film — still 8"
+            }
+          ]
         }
       ]
     },
     {
-      "slug": "project-08",
-      "title": "Project 08",
-      "tagline": "Motion",
+      "slug": "haetsal-tamuen",
+      "title": "Haetsal Tamuen",
+      "tag": "IMC Campaign",
       "year": "2023",
-      "accent": "#1E1E1E",
       "cover": {
-        "src": "assets/img/placeholder/project-08-cover.svg",
-        "shape": "landscape",
-        "alt": "Project 08 cover"
+        "src": "assets/img/work/haetsal-tamuen/03.webp",
+        "w": 1950,
+        "h": 1279,
+        "alt": "Haetsal Tamuen in-store standees of Lim Young-woong"
       },
-      "overview": "A short introduction to this project: the brief, the idea behind it and what it became. Replace this paragraph in content.json with the real story of the work, the people involved and the result.",
-      "client": "Client Name",
-      "deliverables": [
-        "Motion",
-        "Video"
+      "hero": {
+        "src": "assets/img/work/haetsal-tamuen/01.webp",
+        "w": 1732,
+        "h": 600,
+        "alt": "Haetsal Tamuen banner with Lim Young-woong",
+        "ratio": "natural"
+      },
+      "overview": "Chungjeongwon Haetsal Tamuen's 2023 annual IMC campaign — claiming the No.1 position in the soy sauce category with singer Lim Young-woong's fandom as a BIG IP, through in-store VMD and a monthly SNS series.",
+      "meta": [
+        [
+          "Client",
+          "Chungjeongwon"
+        ],
+        [
+          "Year",
+          "2023"
+        ],
+        [
+          "Campaign",
+          "Haetsal Tamuen 2023 Annual IMC Campaign"
+        ],
+        [
+          "Category",
+          "In-Store VMD — SNS Content"
+        ],
+        [
+          "Role",
+          "VMD visual concept planning & production\nContent concept planning & asset production"
+        ]
       ],
-      "role": "Design",
-      "gallery": [
+      "chapters": [
         {
-          "src": "assets/img/placeholder/project-08-1.svg",
-          "shape": "wide",
-          "alt": ""
+          "eyebrow": "Chungjeongwon Haetsal Tamuen | 2023 Annual IMC Campaign",
+          "title": "In-Store VMD Production",
+          "blocks": [
+            {
+              "label": "Background",
+              "text": "Haetsal Tamuen required a No.1 positioning in the soy sauce category. A campaign leveraging singer Lim Young-woong's massive fandom as a BIG IP was requested."
+            },
+            {
+              "label": "Creative",
+              "lead": "Lim Young-woong + Haetsal Tamuen = 'Human Sunshine, Lim Young-woong'",
+              "text": "Created a new brand meme — like 'Human Chanel Jennie' — as a PR keyword, and produced Haetsal Tamuen's distinct VMD."
+            }
+          ],
+          "notes": [
+            "*Proposed VMD concept and visual direction was selected."
+          ],
+          "role": "VMD visual concept planning & production",
+          "cols": 3,
+          "media": [
+            {
+              "src": "assets/img/work/haetsal-tamuen/01.webp",
+              "w": 1732,
+              "h": 600,
+              "alt": "Haetsal Tamuen in-store banner",
+              "span": 3
+            },
+            {
+              "src": "assets/img/work/haetsal-tamuen/02.webp",
+              "w": 670,
+              "h": 946,
+              "alt": "Haetsal Tamuen standee"
+            },
+            {
+              "src": "assets/img/work/haetsal-tamuen/03.webp",
+              "w": 1950,
+              "h": 1279,
+              "alt": "Haetsal Tamuen standees with the soy sauce jar",
+              "span": 2
+            }
+          ]
         },
         {
-          "src": "assets/img/placeholder/project-08-2.svg",
-          "shape": "square",
-          "alt": ""
-        },
-        {
-          "src": "assets/img/placeholder/project-08-3.svg",
-          "shape": "square",
-          "alt": ""
-        },
-        {
-          "src": "assets/img/placeholder/project-08-4.svg",
-          "shape": "wide",
-          "alt": ""
+          "eyebrow": "Chungjeongwon Haetsal Tamuen | 2023 Annual IMC Campaign",
+          "title": "SNS Viral Content — 'Sincere Message' Series",
+          "blocks": [
+            {
+              "label": "Creative",
+              "lead": "KakaoTalk blessing messages + fan-made poetry format.",
+              "text": "Monthly SNS content was produced to embed the brand's message into the target audience's everyday life."
+            }
+          ],
+          "notes": [
+            "*Proposed content idea was selected."
+          ],
+          "role": "Content concept planning & asset production",
+          "cols": 3,
+          "media": [
+            {
+              "src": "assets/img/work/haetsal-tamuen/04.webp",
+              "w": 568,
+              "h": 568,
+              "alt": "'Sincere Message' post 1"
+            },
+            {
+              "src": "assets/img/work/haetsal-tamuen/05.webp",
+              "w": 568,
+              "h": 568,
+              "alt": "'Sincere Message' post 2"
+            },
+            {
+              "src": "assets/img/work/haetsal-tamuen/06.webp",
+              "w": 568,
+              "h": 568,
+              "alt": "'Sincere Message' post 3"
+            },
+            {
+              "src": "assets/img/work/haetsal-tamuen/07.webp",
+              "w": 568,
+              "h": 568,
+              "alt": "'Sincere Message' post 4"
+            },
+            {
+              "src": "assets/img/work/haetsal-tamuen/08.webp",
+              "w": 568,
+              "h": 568,
+              "alt": "'Sincere Message' post 5"
+            },
+            {
+              "src": "assets/img/work/haetsal-tamuen/09.webp",
+              "w": 568,
+              "h": 568,
+              "alt": "'Sincere Message' post 6"
+            }
+          ]
         }
       ]
     },
     {
-      "slug": "project-09",
-      "title": "Project 09",
-      "tagline": "Exhibition",
+      "slug": "homings",
+      "title": "Chungjeongwon Homings",
+      "tag": "Brand Campaign",
+      "year": "2021—2022",
+      "cover": {
+        "src": "assets/img/work/homings/01.webp",
+        "w": 2000,
+        "h": 1126,
+        "alt": "Song Joong-ki holding fresh herbs in a kitchen",
+        "focus": "68% 35%"
+      },
+      "hero": {
+        "src": "assets/img/work/homings/01.webp",
+        "w": 2000,
+        "h": 1126,
+        "alt": "Song Joong-ki holding fresh herbs in a kitchen",
+        "focus": "68% 35%"
+      },
+      "overview": "Campaigns for Homings, Chungjeongwon's convenience food brand meaning 'home-cooked meals' — the 2021 launch film with Song Joong-ki, extended in 2022 into a still-form digital photo essay.",
+      "meta": [
+        [
+          "Client",
+          "Chungjeongwon"
+        ],
+        [
+          "Year",
+          "2021—2022"
+        ],
+        [
+          "Campaign",
+          "Homings Brand Launch Campaign\n2022 Brand Campaign"
+        ],
+        [
+          "Category",
+          "Brand Film — Digital Campaign"
+        ],
+        [
+          "Role",
+          "Print shoot concept planning & production directing\nVideo planning and production"
+        ]
+      ],
+      "chapters": [
+        {
+          "eyebrow": "Chungjeongwon 2022 Brand Campaign",
+          "title": "Still-Form Digital Campaign",
+          "blocks": [
+            {
+              "label": "Creative",
+              "lead": "Immersive Dining Romance Photo Essay.",
+              "text": "With one remaining print shoot, a still-form storytelling campaign was conceived. Extending the Homings film campaign, a concept was developed that maximized the model's appeal."
+            }
+          ],
+          "highlight": "Maximized visual appeal through intimate, first-person POV cinematography and macro food sizzles.",
+          "role": "Print shoot concept planning & production directing",
+          "cols": 1,
+          "media": [
+            {
+              "src": "assets/img/work/homings/01.webp",
+              "w": 2000,
+              "h": 1126,
+              "alt": "Song Joong-ki in the Homings kitchen"
+            },
+            {
+              "src": "assets/img/work/homings/02.webp",
+              "w": 2000,
+              "h": 448,
+              "alt": "Episode 1 photo essay",
+              "caption": "Ep.1 Spring Flavor: Rose Pasta + Chef Jungki"
+            },
+            {
+              "src": "assets/img/work/homings/03.webp",
+              "w": 2000,
+              "h": 448,
+              "alt": "Episode 2 photo essay",
+              "caption": "Ep.2 Spontaneous Trip: Ulyang-style Crispy Bulgogi + Playful Jungki"
+            },
+            {
+              "src": "assets/img/work/homings/04.webp",
+              "w": 2000,
+              "h": 448,
+              "alt": "Episode 3 photo essay",
+              "caption": "Ep.3 Special Day: Snow Crab & Lobster Fried Rice + flirting Jungki"
+            },
+            {
+              "src": "assets/img/work/homings/05.webp",
+              "w": 2000,
+              "h": 448,
+              "alt": "Episode 4 photo essay",
+              "caption": "Ep.4 I Love Summer: Dongchimi Cold Noodles + Refreshing Jungki"
+            }
+          ]
+        },
+        {
+          "eyebrow": "Chungjeongwon 2021 Brand Launch Campaign",
+          "title": "Cook Up Satisfaction, Homings",
+          "blocks": [
+            {
+              "label": "Background",
+              "text": "The full-scale launch campaign for Chungjeongwon's convenience food brand Homings required strong brand recognition among consumers."
+            },
+            {
+              "label": "Creative",
+              "lead": "Breath-stopping Jungki + Voice + Macro Sizzle.",
+              "text": "Leveraging Homings' meaning of 'home-cooked meals', the film was crafted from the 1st-person POV of Song Joong-ki tenderly preparing food at home."
+            }
+          ],
+          "role": "Involved in video planning and production process",
+          "links": [
+            {
+              "label": "On Air",
+              "url": "https://play.tvcf.co.kr/851214"
+            }
+          ],
+          "cols": 2,
+          "media": [
+            {
+              "src": "assets/img/work/homings/06.webp",
+              "w": 1340,
+              "h": 749,
+              "alt": "Cook Up Satisfaction, Homings — still 1"
+            },
+            {
+              "src": "assets/img/work/homings/07.webp",
+              "w": 1340,
+              "h": 750,
+              "alt": "Cook Up Satisfaction, Homings — still 2"
+            },
+            {
+              "src": "assets/img/work/homings/08.webp",
+              "w": 1340,
+              "h": 749,
+              "alt": "Cook Up Satisfaction, Homings — still 3"
+            },
+            {
+              "src": "assets/img/work/homings/09.webp",
+              "w": 1340,
+              "h": 750,
+              "alt": "Cook Up Satisfaction, Homings — still 4"
+            },
+            {
+              "src": "assets/img/work/homings/10.webp",
+              "w": 1340,
+              "h": 749,
+              "alt": "Cook Up Satisfaction, Homings — still 5"
+            },
+            {
+              "src": "assets/img/work/homings/11.webp",
+              "w": 1340,
+              "h": 749,
+              "alt": "Cook Up Satisfaction, Homings — still 6"
+            },
+            {
+              "src": "assets/img/work/homings/12.webp",
+              "w": 1340,
+              "h": 749,
+              "alt": "Cook Up Satisfaction, Homings — still 7"
+            },
+            {
+              "src": "assets/img/work/homings/13.webp",
+              "w": 1340,
+              "h": 749,
+              "alt": "Cook Up Satisfaction, Homings — still 8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "styleshare",
+      "title": "StyleShare",
+      "tag": "Brand Campaign",
       "year": "2022",
-      "accent": "#D98200",
       "cover": {
-        "src": "assets/img/placeholder/project-09-cover.svg",
-        "shape": "a4",
-        "alt": "Project 09 cover"
+        "src": "assets/img/work/styleshare/02.webp",
+        "w": 593,
+        "h": 1054,
+        "alt": "StyleShare key visual: model lying on orange chairs"
       },
-      "overview": "A short introduction to this project: the brief, the idea behind it and what it became. Replace this paragraph in content.json with the real story of the work, the people involved and the result.",
-      "client": "Client Name",
-      "deliverables": [
-        "Exhibition",
-        "Signage"
+      "hero": {
+        "src": "assets/img/work/styleshare/hero.webp",
+        "w": 2800,
+        "h": 1049,
+        "alt": "StyleShare campaign key visuals and digital banners",
+        "ratio": "natural"
+      },
+      "overview": "StyleShare's first-ever brand campaign in the 7 years since launch — three films and campaign-linked key visuals built around 'StyleShare-Way': style is renewed when shared.",
+      "meta": [
+        [
+          "Client",
+          "StyleShare"
+        ],
+        [
+          "Year",
+          "2022"
+        ],
+        [
+          "Campaign",
+          "StyleShare 2022 Brand Campaign"
+        ],
+        [
+          "Category",
+          "Brand Film — Key Visual"
+        ],
+        [
+          "Role",
+          "Main video planning\nKV concept planning & production directing"
+        ]
       ],
-      "role": "Design",
-      "gallery": [
+      "chapters": [
         {
-          "src": "assets/img/placeholder/project-09-1.svg",
-          "shape": "wide",
-          "alt": ""
+          "eyebrow": "StyleShare 2022 Brand Campaign",
+          "title": "We Share Style — Refresh It, Style Share-Way",
+          "blocks": [
+            {
+              "label": "Background",
+              "text": "The first-ever brand campaign ad after 7 years since launch. StyleShare needed a unique brand positioning among countless fashion platforms."
+            },
+            {
+              "label": "Creative",
+              "text": "Built around the keyword 'StyleShare-Way' — style is renewed when shared — three films reflecting the app's UI features (Question / Explore / Share) were produced with model Lee Chan-hyeok."
+            }
+          ],
+          "role": "Main video planning",
+          "links": [
+            {
+              "label": "On Air",
+              "url": "https://play.tvcf.co.kr/866810"
+            }
+          ],
+          "cols": 1,
+          "media": [
+            {
+              "src": "assets/img/work/styleshare/01.webp",
+              "w": 2000,
+              "h": 1756,
+              "alt": "Stills from the three StyleShare films"
+            }
+          ]
         },
         {
-          "src": "assets/img/placeholder/project-09-2.svg",
-          "shape": "square",
-          "alt": ""
-        },
-        {
-          "src": "assets/img/placeholder/project-09-3.svg",
-          "shape": "square",
-          "alt": ""
-        },
-        {
-          "src": "assets/img/placeholder/project-09-4.svg",
-          "shape": "wide",
-          "alt": ""
+          "eyebrow": "StyleShare 2022 Brand Campaign",
+          "title": "Campaign-Linked Key Visual Development",
+          "role": "KV concept planning & production directing, digital banner asset production",
+          "cols": 6,
+          "media": [
+            {
+              "src": "assets/img/work/styleshare/02.webp",
+              "w": 593,
+              "h": 1054,
+              "alt": "StyleShare key visual poster 1",
+              "span": 3
+            },
+            {
+              "src": "assets/img/work/styleshare/03.webp",
+              "w": 593,
+              "h": 1054,
+              "alt": "StyleShare key visual poster 2",
+              "span": 3
+            },
+            {
+              "src": "assets/img/work/styleshare/04.webp",
+              "w": 1032,
+              "h": 1032,
+              "alt": "StyleShare digital banner 1",
+              "span": 2
+            },
+            {
+              "src": "assets/img/work/styleshare/05.webp",
+              "w": 1032,
+              "h": 1032,
+              "alt": "StyleShare digital banner 2",
+              "span": 2
+            },
+            {
+              "src": "assets/img/work/styleshare/06.webp",
+              "w": 1032,
+              "h": 1032,
+              "alt": "StyleShare digital banner 3",
+              "span": 2
+            },
+            {
+              "src": "assets/img/work/styleshare/07.webp",
+              "w": 1032,
+              "h": 1032,
+              "alt": "StyleShare digital banner 4",
+              "span": 2
+            },
+            {
+              "src": "assets/img/work/styleshare/08.webp",
+              "w": 1032,
+              "h": 1032,
+              "alt": "StyleShare digital banner 5",
+              "span": 2
+            },
+            {
+              "src": "assets/img/work/styleshare/09.webp",
+              "w": 1032,
+              "h": 1032,
+              "alt": "StyleShare digital banner 6",
+              "span": 2
+            }
+          ]
         }
       ]
     },
     {
-      "slug": "project-10",
-      "title": "Project 10",
-      "tagline": "Illustration",
-      "year": "2022",
-      "accent": "#3D5A73",
-      "cover": {
-        "src": "assets/img/placeholder/project-10-cover.svg",
-        "shape": "landscape",
-        "alt": "Project 10 cover"
-      },
-      "overview": "A short introduction to this project: the brief, the idea behind it and what it became. Replace this paragraph in content.json with the real story of the work, the people involved and the result.",
-      "client": "Client Name",
-      "deliverables": [
-        "Illustration"
-      ],
-      "role": "Design",
-      "gallery": [
-        {
-          "src": "assets/img/placeholder/project-10-1.svg",
-          "shape": "wide",
-          "alt": ""
-        },
-        {
-          "src": "assets/img/placeholder/project-10-2.svg",
-          "shape": "square",
-          "alt": ""
-        },
-        {
-          "src": "assets/img/placeholder/project-10-3.svg",
-          "shape": "square",
-          "alt": ""
-        },
-        {
-          "src": "assets/img/placeholder/project-10-4.svg",
-          "shape": "wide",
-          "alt": ""
-        }
-      ]
-    },
-    {
-      "slug": "project-11",
-      "title": "Project 11",
-      "tagline": "Art Direction",
+      "slug": "jungsaemmool",
+      "title": "JUNGSAEMMOOL Beauty",
+      "tag": "IMC Campaign",
       "year": "2021",
-      "accent": "#FF2E31",
       "cover": {
-        "src": "assets/img/placeholder/project-11-cover.svg",
-        "shape": "landscape",
-        "alt": "Project 11 cover"
+        "src": "assets/img/work/jungsaemmool/09.webp",
+        "w": 758,
+        "h": 952,
+        "alt": "JUNGSAEMMOOL model key visual"
       },
-      "overview": "A short introduction to this project: the brief, the idea behind it and what it became. Replace this paragraph in content.json with the real story of the work, the people involved and the result.",
-      "client": "Client Name",
-      "deliverables": [
-        "Art Direction",
-        "Photography"
+      "hero": {
+        "src": "assets/img/work/jungsaemmool/hero.webp",
+        "w": 2800,
+        "h": 992,
+        "alt": "JUNGSAEMMOOL model, product and mood key visuals",
+        "ratio": "natural"
+      },
+      "overview": "JUNGSAEMMOOL Beauty's 2021 IMC campaign, its first mass communication built on a solid brand universe — a manifesto brand film and key visuals expressing Be Original, Be Beautiful.",
+      "meta": [
+        [
+          "Client",
+          "JUNGSAEMMOOL Beauty"
+        ],
+        [
+          "Year",
+          "2021"
+        ],
+        [
+          "Campaign",
+          "JUNGSAEMMOOL Beauty 2021 IMC Campaign"
+        ],
+        [
+          "Category",
+          "Brand Film — VMD Key Visual"
+        ],
+        [
+          "Role",
+          "Involved in video planning and production process"
+        ]
       ],
-      "role": "Design",
-      "gallery": [
+      "chapters": [
         {
-          "src": "assets/img/placeholder/project-11-1.svg",
-          "shape": "wide",
-          "alt": ""
+          "eyebrow": "JUNGSAEMMOOL Beauty 2021 IMC Campaign",
+          "title": "Be Original, Be Beautiful — Brand Film",
+          "blocks": [
+            {
+              "label": "Background",
+              "text": "The first mass communication based on a solid brand universe. A distinctive, irreplaceable brand image needed to be established."
+            },
+            {
+              "label": "Creative",
+              "lead": "ORIGINAL BEAUTY",
+              "text": "The brand philosophy — rooted in each person's original lines, tones, and textures — was expressed in a manifesto film likening the face to 'a microcosm', shot in a single-take technique floating as if exploring a planet."
+            }
+          ],
+          "role": "Involved in video planning and production process",
+          "links": [
+            {
+              "label": "On Air",
+              "url": "https://play.tvcf.co.kr/844928"
+            }
+          ],
+          "cols": 2,
+          "media": [
+            {
+              "src": "assets/img/work/jungsaemmool/01.webp",
+              "w": 759,
+              "h": 424,
+              "alt": "Be Original, Be Beautiful brand film — still 1"
+            },
+            {
+              "src": "assets/img/work/jungsaemmool/02.webp",
+              "w": 758,
+              "h": 424,
+              "alt": "Be Original, Be Beautiful brand film — still 2"
+            },
+            {
+              "src": "assets/img/work/jungsaemmool/03.webp",
+              "w": 476,
+              "h": 266,
+              "alt": "Be Original, Be Beautiful brand film — still 3"
+            },
+            {
+              "src": "assets/img/work/jungsaemmool/04.webp",
+              "w": 758,
+              "h": 424,
+              "alt": "Be Original, Be Beautiful brand film — still 4"
+            },
+            {
+              "src": "assets/img/work/jungsaemmool/05.webp",
+              "w": 759,
+              "h": 424,
+              "alt": "Be Original, Be Beautiful brand film — still 5"
+            },
+            {
+              "src": "assets/img/work/jungsaemmool/06.webp",
+              "w": 754,
+              "h": 422,
+              "alt": "Be Original, Be Beautiful brand film — still 6"
+            },
+            {
+              "src": "assets/img/work/jungsaemmool/07.webp",
+              "w": 754,
+              "h": 422,
+              "alt": "Be Original, Be Beautiful brand film — still 7"
+            },
+            {
+              "src": "assets/img/work/jungsaemmool/08.webp",
+              "w": 761,
+              "h": 426,
+              "alt": "Be Original, Be Beautiful brand film — still 8"
+            }
+          ]
         },
         {
-          "src": "assets/img/placeholder/project-11-2.svg",
-          "shape": "square",
-          "alt": ""
+          "eyebrow": "JUNGSAEMMOOL Beauty 2021 IMC Campaign",
+          "title": "VMD Key Visual Production",
+          "blocks": [
+            {
+              "label": "Creative",
+              "text": "Key visuals were planned so that the brand's visual identity is consistently expressed across all model and product shots."
+            }
+          ],
+          "notes": [
+            "*Images personally selected, drafted, and proposed."
+          ],
+          "role": "Involved in video planning and production process",
+          "cols": 3,
+          "media": [
+            {
+              "src": "assets/img/work/jungsaemmool/09.webp",
+              "w": 758,
+              "h": 952,
+              "alt": "Model reference",
+              "caption": "Model"
+            },
+            {
+              "src": "assets/img/work/jungsaemmool/10.webp",
+              "w": 734,
+              "h": 952,
+              "alt": "Product reference: cushion compact",
+              "caption": "Product"
+            },
+            {
+              "src": "assets/img/work/jungsaemmool/11.webp",
+              "w": 734,
+              "h": 952,
+              "alt": "Mood reference",
+              "caption": "Mood"
+            }
+          ],
+          "ratio": "734 / 952"
         },
         {
-          "src": "assets/img/placeholder/project-11-3.svg",
-          "shape": "square",
-          "alt": ""
-        },
-        {
-          "src": "assets/img/placeholder/project-11-4.svg",
-          "shape": "wide",
-          "alt": ""
+          "eyebrow": "JUNGSAEMMOOL Beauty 2021 IMC Campaign",
+          "title": "KV Concept",
+          "blocks": [
+            {
+              "text": "Expressions & attitude radiating confidence and conviction in one's own beauty"
+            }
+          ],
+          "cols": 2,
+          "media": [
+            {
+              "src": "assets/img/work/jungsaemmool/12.webp",
+              "w": 1602,
+              "h": 1702,
+              "alt": "Essential Skin Nuder Cushion key visuals",
+              "caption": "Essential Skin Nuder Cushion"
+            },
+            {
+              "src": "assets/img/work/jungsaemmool/13.webp",
+              "w": 1602,
+              "h": 1702,
+              "alt": "Lip-Pression See-Through Tint key visuals",
+              "caption": "Lip-Pression See-Through Tint"
+            },
+            {
+              "src": "assets/img/work/jungsaemmool/14.webp",
+              "w": 1602,
+              "h": 1708,
+              "alt": "Essential Mool Cream key visuals",
+              "caption": "Essential Mool Cream"
+            },
+            {
+              "src": "assets/img/work/jungsaemmool/15.webp",
+              "w": 1602,
+              "h": 1708,
+              "alt": "Skin Setting Base key visuals",
+              "caption": "Skin Setting Base"
+            }
+          ]
         }
       ]
     }
@@ -502,27 +1681,22 @@
     {
       "type": "pair",
       "items": [
-        "project-01",
-        "project-02"
+        "bettermeal",
+        "revive"
       ],
-      "ratio": "641 / 725"
-    },
-    {
-      "type": "single",
-      "item": "project-03",
-      "ratio": "16 / 9"
+      "ratio": "16 / 10"
     },
     {
       "type": "pair",
       "items": [
-        "project-04",
-        "project-05"
+        "paris-baguette-signature-cake",
+        "inside-out-pride"
       ],
-      "ratio": "641 / 453"
+      "ratio": "4 / 5"
     },
     {
       "type": "single",
-      "item": "project-06",
+      "item": "jongga",
       "ratio": "16 / 9"
     },
     {
@@ -531,42 +1705,32 @@
     {
       "type": "pair",
       "items": [
-        "project-07",
-        "project-08"
+        "paris-baguette-tasty-match",
+        "bravo-cone"
       ],
-      "ratio": "641 / 453"
-    },
-    {
-      "type": "single",
-      "item": "project-09",
-      "ratio": "1329 / 940"
+      "ratio": "4 / 5"
     },
     {
       "type": "pair",
       "items": [
-        "project-10",
-        "project-11"
+        "haetsal-tamuen",
+        "homings"
       ],
-      "ratio": "641 / 453"
+      "ratio": "16 / 11"
+    },
+    {
+      "type": "pair",
+      "items": [
+        "styleshare",
+        "jungsaemmool"
+      ],
+      "ratio": "4 / 5"
     }
   ],
   "contact": {
-    "heading": "Open to new projects, collaborations and conversations.",
-    "links": [
-      {
-        "label": "Behance",
-        "url": "#"
-      },
-      {
-        "label": "LinkedIn",
-        "url": "#"
-      },
-      {
-        "label": "Instagram",
-        "url": "#"
-      }
-    ],
-    "email": "hello@example.com",
-    "phone": "+82 10 0000 0000"
+    "heading": "I really appreciate your time.",
+    "links": [],
+    "email": "hrqueen95@gmail.com",
+    "phone": "+82 10 9512 9514"
   }
 }

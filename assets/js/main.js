@@ -305,12 +305,13 @@
       uniform vec2 uImg;
       uniform float uRadius;
       uniform float uAlpha;
+      uniform vec2 uFocus;
       varying vec2 vUv;
       void main() {
         float rs = uSize.x / uSize.y;
         float ri = uImg.x / uImg.y;
         vec2 sc = rs > ri ? vec2(1.0, ri / rs) : vec2(rs / ri, 1.0);
-        vec4 c = texture2D(uTex, (vUv - 0.5) * sc + 0.5);
+        vec4 c = texture2D(uTex, vUv * sc + (1.0 - sc) * uFocus);
         vec2 q = abs(vUv * uSize - uSize * 0.5) - (uSize * 0.5 - uRadius);
         float d = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - uRadius;
         gl_FragColor = c * clamp(0.5 - d, 0.0, 1.0) * uAlpha;
@@ -338,7 +339,7 @@
     gl.enableVertexAttribArray(aPos);
     gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
     const U = (n) => gl.getUniformLocation(prog, n);
-    const u = { rect: U("uRect"), view: U("uView"), fx: U("uFx"), size: U("uSize"), img: U("uImg"), radius: U("uRadius"), alpha: U("uAlpha") };
+    const u = { rect: U("uRect"), view: U("uView"), fx: U("uFx"), size: U("uSize"), img: U("uImg"), radius: U("uRadius"), alpha: U("uAlpha"), focus: U("uFocus") };
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
@@ -346,18 +347,20 @@
     let vw = 0, vh = 0, dpr = 1, raf = 0, idle = 0, last = "", vel = 0, lastY = scrollY;
 
     const items = nodes
-      .map((el) => ({ el, img: el.querySelector("img"), host: el.closest("[data-reveal], .is-intro") || el, tex: null, w: 0, h: 0 }))
+      .map((el) => ({ el, img: el.querySelector("img"), host: el.closest("[data-reveal], .is-intro") || el,
+                      tex: null, w: 0, h: 0, fx: 0.5, fy: 0.5 }))
       .filter((it) => it.img);
 
-    const upload = (it) => {
+    // Textures live only near the viewport and are sized to how big the image is drawn,
+    // so a page with dozens of images stays light on GPU memory.
+    const upload = (it, r) => {
       const img = it.img;
-      if (it.tex || !img.complete || !img.naturalWidth) return;
+      if (it.tex || !img.complete || !img.naturalWidth) return false;
       let src = img, w = img.naturalWidth, h = img.naturalHeight;
       const isSvg = /\.svg(\?|#|$)/i.test(img.currentSrc || img.src);
       const max = 2048;
-      if (isSvg || w > max || h > max) {
-        // rasterise (SVG) or shrink (huge photos) to a sensible texture size
-        const target = Math.min(max, Math.max(512, it.el.offsetWidth * dpr * 1.25));
+      const target = Math.min(max, Math.max(256, Math.ceil(r.width * dpr * 1.15)));
+      if (isSvg || w > target * 1.25 || h > max) {
         const k = Math.min(target / w, max / h, isSvg ? Infinity : 1);
         const c = doc.createElement("canvas");
         c.width = Math.max(1, Math.round(w * k));
@@ -365,6 +368,9 @@
         c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
         src = c; w = c.width; h = c.height;
       }
+      const pos = getComputedStyle(img).objectPosition.split(" ").map((v) => (parseFloat(v) || 50) / 100);
+      it.fx = pos[0] ?? 0.5;
+      it.fy = pos[1] ?? 0.5;
       const tex = gl.createTexture();
       gl.bindTexture(gl.TEXTURE_2D, tex);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
@@ -374,9 +380,15 @@
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
       Object.assign(it, { tex, w, h });
       last = "";
-      kick();
       // hide the DOM image only after the canvas has drawn it once
-      requestAnimationFrame(() => requestAnimationFrame(() => it.el.classList.add("gl-ready")));
+      requestAnimationFrame(() => requestAnimationFrame(() => it.tex && it.el.classList.add("gl-ready")));
+      return true;
+    };
+
+    const drop = (it) => {
+      gl.deleteTexture(it.tex);
+      it.tex = null;
+      it.el.classList.remove("gl-ready");
     };
 
     const resize = () => {
@@ -401,10 +413,13 @@
       const boost = 1 + Math.min(Math.abs(vel) / 70, 0.7);
       let sig = `${vw},${vh},${boost.toFixed(3)}`;
       const draws = [];
+      let budget = 2; // texture uploads per frame
       for (const it of items) {
-        if (!it.tex) continue;
         const r = it.el.getBoundingClientRect();
-        if (!r.width || r.bottom < -40 || r.top > vh + 40) continue;
+        if (!r.width) continue;
+        if (it.tex && (r.bottom < -vh * 3 || r.top > vh * 4)) drop(it);
+        else if (!it.tex && budget && r.bottom > -vh * 1.5 && r.top < vh * 2.5 && upload(it, r)) budget--;
+        if (!it.tex || r.bottom < -40 || r.top > vh + 40) continue;
         const a = +getComputedStyle(it.host).opacity;
         const rad = parseFloat(getComputedStyle(it.el).borderTopLeftRadius) || 0;
         sig += `|${r.left.toFixed(1)},${r.top.toFixed(1)},${r.width.toFixed(1)},${r.height.toFixed(1)},${rad.toFixed(1)},${a.toFixed(3)}`;
@@ -424,6 +439,7 @@
           gl.uniform2f(u.img, it.w, it.h);
           gl.uniform1f(u.radius, Math.min(rad, r.width / 2, r.height / 2));
           gl.uniform1f(u.alpha, a);
+          gl.uniform2f(u.focus, it.fx, it.fy);
           gl.drawArrays(gl.TRIANGLE_STRIP, 0, (ROWS + 1) * 2);
         }
       } else idle++;
@@ -438,14 +454,12 @@
     canvas.addEventListener("webglcontextlost", () => {
       items.forEach((it) => it.el.classList.remove("gl-ready"));
       canvas.remove();
+      removeEventListener("scroll", kick);
     });
 
     doc.body.insertBefore(canvas, doc.body.firstChild);
     resize();
-    items.forEach((it) => {
-      if (it.img.complete) upload(it);
-      else it.img.addEventListener("load", () => upload(it), { once: true });
-    });
+    items.forEach((it) => it.img.complete || it.img.addEventListener("load", kick));
     addEventListener("scroll", kick, { passive: true });
     addEventListener("resize", resize);
     for (const t of ["pointerover", "pointerout", "transitionrun", "animationstart"]) doc.addEventListener(t, kick, true);
