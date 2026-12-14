@@ -8,8 +8,9 @@ links). Images and videos go in assets/img/ and are referenced from there.
 Only the Python standard library is used: no installs needed.
 
 The site is built twice: in English at the root and in Korean under ko/.
-content.ko.json maps each English text to its Korean version, and an image
-with a Korean copy beside it (assets/img/work/x/ko/01.webp) is swapped in.
+content.ko.json maps each English text of the content to Korean (the top bar,
+hero, footer and labels stay in English), and an image with a Korean copy beside
+it (assets/img/work/x/ko/01.webp) is swapped in.
 """
 
 from __future__ import annotations
@@ -48,13 +49,12 @@ LOCALES = {"en": "en_US", "ko": "ko_KR"}
 NOT_TEXT = {"src", "poster", "url", "slug", "ratio", "focus", "fit", "shape", "og", "accent",
             "email", "phone", "type", "lang", "w", "h", "cols", "span", "colorControl"}
 
-LANG = "en"              # the language being built
-TR: dict[str, str] = {}  # English → that language, from content.<lang>.json
+# Kept in English in every language: the site's frame (top bar, hero, footer, name)
+# and the labels (Client, Role, Background, On Air …). Only the content is translated.
+FRAME = {"home", "header", "hero", "contact"}
 
-
-def t(text: str) -> str:
-    """A label written here in build.py, in the language being built."""
-    return TR.get(text, text)
+LANG = "en"           # the language being built
+SOURCE: dict = {}     # content.json as written, in English
 
 
 def up() -> str:
@@ -73,11 +73,16 @@ def localized(src: str) -> str:
 
 
 def translated(x, table: dict, missing: set, key: str | None = None):
-    """A copy of the content with each text swapped for its translation."""
+    """A copy of the content with each text of the content (not the frame or a label) translated."""
     if isinstance(x, dict):
-        return {k: v if k in NOT_TEXT or (key is None and k == "home") else translated(v, table, missing, k)
-                for k, v in x.items()}
+        def keep(k: str) -> bool:
+            return (k in NOT_TEXT or (key is None and k in FRAME) or (key == "site" and k == "title")
+                    or (key == "profile" and k in ("title", "role")) or (key == "lists" and k == "title")
+                    or (key in ("blocks", "links") and k == "label"))
+        return {k: v if keep(k) else translated(v, table, missing, k) for k, v in x.items()}
     if isinstance(x, list):
+        if key in ("meta", "facts"):  # [label, value] rows: the label stays
+            return [[r[0], *(translated(v, table, missing) for v in r[1:])] if isinstance(r, list) else r for r in x]
         return [translated(v, table, missing, key) for v in x]
     if isinstance(x, str):
         if x not in table and re.search(r"[A-Za-z]", x):
@@ -271,7 +276,7 @@ def lang_switch(hrefs: dict[str, str]) -> str:
             f'<a href="{e(hrefs[code])}" hreflang="{code}" lang="{code}" aria-label="{e(LANG_NAMES[code])}"{here}>'
             f"{code.upper()}</a>"
         )
-    return f'<div class="lang" role="group" aria-label="{e(t("Language"))}">{"<i>/</i>".join(links)}</div>'
+    return f'<div class="lang" role="group" aria-label="Language">{"<i>/</i>".join(links)}</div>'
 
 
 def nav(c: dict, profile_href: str, switch: str, contact_href: str = "#contact", current: str = "") -> str:
@@ -279,7 +284,7 @@ def nav(c: dict, profile_href: str, switch: str, contact_href: str = "#contact",
     h = c["header"]
     here = ' aria-current="page"' if current == "profile" else ""
     return (
-        f'<nav class="topbar__nav" aria-label="{e(t("Site"))}">{switch}'
+        f'<nav class="topbar__nav" aria-label="Site">{switch}'
         f'<a class="topbar__link" href="{e(profile_href)}"{here}>{e(h.get("profile", "Profile"))}</a>'
         f'<a class="btn-cta" href="{e(h.get("rightUrl", contact_href))}">{e(h["right"])}{ARROW}</a></nav>'
     )
@@ -408,7 +413,7 @@ def build_home(c: dict, css: str) -> str:
             rows.append(
                 f'<div class="row row--single">{card(projects[row["item"]], row["ratio"], prefix, intro=(i == 0), single=True)}</div>'
             )
-    body = (f'{bar}<main>{hero}<section class="works" aria-label="{e(t("Selected work"))}">{"".join(rows)}</section>'
+    body = (f'{bar}<main>{hero}<section class="works" aria-label="Selected work">{"".join(rows)}</section>'
             f'</main>{contact(c["contact"])}')
     return document(
         title=site["title"], description=site["description"], accent=site["accent"], body=body,
@@ -445,17 +450,17 @@ def build_project(c: dict, idx: int, css: str) -> str:
         f'<span class="pill pill--tag">{e(tag)}</span></div></div></section>'
     )
     meta_rows = p.get("meta") or [
-        (t("Client"), p.get("client")), (t("Year"), p.get("year")),
-        (t("Deliverables"), "\n".join(p.get("deliverables", []))), (t("Role"), p.get("role")),
+        ("Client", p.get("client")), ("Year", p.get("year")),
+        ("Deliverables", "\n".join(p.get("deliverables", []))), ("Role", p.get("role")),
     ]
     meta = "".join(
         f"<div><dt>{e(k)}</dt><dd>{e(v).replace(chr(10), '<br>')}</dd></div>" for k, v in meta_rows if v
     )
     info = (
-        f'<section class="p-info"><div class="overview" data-reveal><p class="overview__label">{e(t("Overview"))}</p>'
+        f'<section class="p-info"><div class="overview" data-reveal><p class="overview__label">Overview</p>'
         f'<p class="overview__text words">{words(p["overview"])}</p></div>'
         f'<div class="meta" data-reveal><dl>{meta}</dl>'
-        f'<a class="meta__back u-line" href="{prefix}">{e(t("↳ All projects"))}</a></div></section>'
+        f'<a class="meta__back u-line" href="{prefix}">↳ All projects</a></div></section>'
     )
     chapters = p.get("chapters", [])
     works = "".join(chapter(ch, prefix, k + 1, len(chapters)) for k, ch in enumerate(chapters))
@@ -483,7 +488,7 @@ def build_project(c: dict, idx: int, css: str) -> str:
     )
     other = (
         f'<section class="others" data-reveal><div class="others__preview" aria-hidden="true">{previews}</div>'
-        f'<div><h2 class="others__label">{e(t("Other projects"))}</h2><ul>{rows}</ul></div></section>'
+        f'<div><h2 class="others__label">Other projects</h2><ul>{rows}</ul></div></section>'
     )
     body = (
         f'{bar}<main>{hero}{info}{works}{f'<section class="p-gallery">{gallery}</section>' if gallery else ""}{other}</main>'
@@ -506,7 +511,7 @@ def build_profile(c: dict, css: str) -> str:
     titles = {p["slug"]: p["title"] for p in c["projects"]}
 
     role = " + ".join(f"<span>({e(r.strip())})</span>" for r in pf["role"].split("+"))
-    based = dict(pf.get("facts", [])).get(t("Based in"), "")
+    based = dict(SOURCE["profile"].get("facts", [])).get("Based in", "")  # the intro stays in English
     intro = (
         f'<section class="pf-intro is-intro"><p class="pf-eyebrow"><span>({e(pf.get("title", "Profile"))})</span>'
         f'<span>{e(based)}</span></p><h1 class="pf-name">{e(name)}</h1><p class="pf-role">{role}</p></section>'
@@ -515,10 +520,10 @@ def build_profile(c: dict, css: str) -> str:
     facts = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in pf.get("facts", []))
     summary = (
         f'<section class="p-info pf-summary"><div class="overview" data-reveal>'
-        f'<p class="overview__label">{e(t("Summary"))}</p>'
+        f'<p class="overview__label">Summary</p>'
         f'<p class="overview__text words">{words(pf["summary"])}</p></div>'
         f'<div class="meta" data-reveal><dl>{facts}</dl>'
-        f'<a class="meta__back u-line" href="{prefix}">{e(t("↳ Selected work"))}</a></div></section>'
+        f'<a class="meta__back u-line" href="{prefix}">↳ Selected work</a></div></section>'
     )
 
     stats = "".join(
@@ -526,7 +531,7 @@ def build_profile(c: dict, css: str) -> str:
         f'<p class="pf-stat__value">{e(st["value"])}</p><p class="pf-stat__label">{e(st["label"])}</p></div>'
         for i, st in enumerate(pf.get("stats", []))
     )
-    stats = f'<section class="pf-stats" aria-label="{e(t("Highlights"))}">{stats}</section>' if stats else ""
+    stats = f'<section class="pf-stats" aria-label="Highlights">{stats}</section>' if stats else ""
 
     ex = pf["experience"]
     items = ""
@@ -547,7 +552,7 @@ def build_profile(c: dict, css: str) -> str:
         )
     experience = (
         f'<section class="chapter pf-exp" aria-labelledby="pf-exp"><div class="chapter__text" data-reveal>'
-        f'<p class="chapter__eyebrow">{e(t("Experience"))}</p>'
+        f'<p class="chapter__eyebrow">Experience</p>'
         f'<h2 class="pf-exp__company" id="pf-exp">{e(ex["company"])}</h2>'
         f'<p class="pf-exp__role">{e(ex["role"])}</p>'
         f'<p class="chapter__role">{e(ex["period"])}<br>{e(ex.get("place", ""))}</p>'
@@ -569,10 +574,10 @@ def build_profile(c: dict, css: str) -> str:
     langs = "".join(f'<li><span>{e(k)}</span><span>{e(v)}</span></li>' for k, v in pf.get("languages", []))
     def card_of(label: str, inner: str, half: bool = False) -> str:
         cls = "pf-card pf-card--half" if half else "pf-card"
-        return f'<div class="{cls}" data-reveal><h2 class="pf-card__label">{e(t(label))}</h2>{inner}</div>'
+        return f'<div class="{cls}" data-reveal><h2 class="pf-card__label">{e(label)}</h2>{inner}</div>'
 
     caps = (
-        f'<section class="pf-caps" aria-label="{e(t("Skills, awards and education"))}">'
+        f'<section class="pf-caps" aria-label="Skills, awards and education">'
         + card_of("Skills", f'<ul class="pf-tags">{tags(pf.get("skills", []))}</ul>', half=True)
         + card_of("Software", f'<ul class="pf-tags">{tags(pf.get("software", []))}</ul>', half=True)
         + card_of("Awards", f'<ul class="pf-rows">{awards}</ul>', half=True)
@@ -635,23 +640,24 @@ def main():
         shutil.copytree(item, dest) if item.is_dir() else shutil.copy2(item, dest)
     (DIST / "assets" / "main.js").write_text(js, encoding="utf-8")
 
-    global LANG, TR
+    global LANG, SOURCE
+    SOURCE = content
     pages = 0
     for code in LANGS:
-        LANG, TR = code, {}
+        LANG = code
         c, out_dir = content, DIST
         if code != "en":
             path = ROOT / f"content.{code}.json"
             if not path.exists():
                 continue
-            TR = {k: v for k, v in json.loads(path.read_text(encoding="utf-8")).items() if not k.startswith("//")}
+            table = {k: v for k, v in json.loads(path.read_text(encoding="utf-8")).items() if not k.startswith("//")}
             missing: set[str] = set()
-            c, out_dir = translated(content, TR, missing), DIST / code
+            c, out_dir = translated(content, table, missing), DIST / code
             if missing:
                 shown = "; ".join(sorted(missing)[:5])
                 print(f"{code}: {len(missing)} text(s) have no entry in {path.name} and stay in English: {shown}")
         pages += write_pages(c, css, out_dir)
-    LANG, TR = "en", {}
+    LANG = "en"
     (DIST / "404.html").write_text(build_404(content, css), encoding="utf-8")
     (DIST / ".nojekyll").write_text("", encoding="utf-8")
 
