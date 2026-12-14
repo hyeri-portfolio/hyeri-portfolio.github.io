@@ -11,7 +11,7 @@
 
 | 항목 | 위치 |
 | --- | --- |
-| 상단 바 (직함 / 연도 / Profile 링크 / Contact 버튼) | `header` (`profile` = 프로필 링크 글자, `right` = 버튼 글자) |
+| 상단 바 (직함 / 연도 / KO·EN 전환 / Profile 링크 / Contact 버튼) | `header` (`profile` = 프로필 링크 글자, `right` = 버튼 글자) |
 | 로고 아래 두 줄 소개 | `hero.subtitle` |
 | 소개 문단, 4개 항목 (Concepting, Quality Control …) | `about` |
 | 프로필 페이지 (`/profile/`) | `profile` (아래 참고) |
@@ -60,6 +60,14 @@ chapters   작업 단위 섹션. 왼쪽 글 + 오른쪽 이미지 묶음
 
 팁: 이미지는 가로 2000px 안팎의 **WebP**로 저장하면 화질 대비 용량이 가장 작아요.
 
+### 한국어 페이지 (KO / EN)
+
+사이트는 영어(`/`)와 한국어(`/ko/`) 두 벌로 만들어져요. 상단 바의 **KO / EN**을 누르면 지금 보던 페이지의 다른 언어 버전으로 이동해요.
+
+- **글**: `content.ko.json`에 영어 문장 → 한국어 문장이 짝지어져 있어요. `content.json`의 영어 문장을 고치면 `content.ko.json`의 같은 영어 문장(왼쪽)도 똑같이 고치고 한국어(오른쪽)를 적어 주세요. 짝이 없는 문장은 한국어 페이지에서 영어로 나오고, `python build.py`가 어떤 문장인지 알려줘요.
+- **이미지**: 글씨가 들어간 이미지는 같은 폴더의 `ko/` 안에 한국어 원본을 같은 이름으로 넣어 두면 한국어 페이지에서 자동으로 그걸 써요 (예: `assets/img/work/jongga/ko/33.webp`). `ko/`에 없는 이미지는 영어 페이지와 같은 이미지를 써요.
+- 한국어 글꼴은 Pretendard를 써요 (한국어 페이지에서만 불러와요).
+
 ### 대표 색상 바꾸기
 
 화면 오른쪽 아래 색상 컨트롤러로 로고·부제·연락처 영역 등 빨간색 요소를 실시간으로 바꿔볼 수 있어요.
@@ -80,10 +88,11 @@ python build.py --serve
 
 ```
 content.json            ← 사이트 내용 (여기만 고치면 됨)
-build.py                ← content.json → dist/ 정적 페이지 생성
+content.ko.json         ← 한국어 페이지용 번역 (영어 문장 → 한국어)
+build.py                ← content.json → dist/ 정적 페이지 생성 (영어는 dist/, 한국어는 dist/ko/)
 assets/css/style.css    ← 스타일 (빌드 때 HTML 안에 인라인)
 assets/js/main.js       ← 인트로, 스크롤 등장, 영상 지연 로딩
-assets/img/work/        ← 프로젝트 이미지 (프로젝트별 폴더)
+assets/img/work/        ← 프로젝트 이미지 (프로젝트별 폴더, 글씨 있는 이미지의 한국어판은 각 폴더의 ko/)
 tools/make_logo.py      ← HYERI KIM 로고 글자 생성기
 tools/make_og.py        ← 링크 공유 썸네일(assets/og.png) 생성기. 이름·부제를 바꾸면 `python tools/make_og.py` 다시 실행
 .github/workflows/      ← 자동 배포

@@ -6,6 +6,10 @@
 Everything you normally edit lives in content.json (text, projects, images,
 links). Images and videos go in assets/img/ and are referenced from there.
 Only the Python standard library is used: no installs needed.
+
+The site is built twice: in English at the root and in Korean under ko/.
+content.ko.json maps each English text to its Korean version, and an image
+with a Korean copy beside it (assets/img/work/x/ko/01.webp) is swapped in.
 """
 
 from __future__ import annotations
@@ -30,6 +34,56 @@ FONTS = (
     "https://fonts.googleapis.com/css2?family=DM+Mono:wght@500"
     "&family=DM+Sans:opsz,wght@9..40,500;9..40,600&display=swap"
 )
+# Korean pages: DM Sans keeps the Latin letters, Pretendard draws the Hangul
+PRETENDARD = (
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/"
+    "pretendardvariable-dynamic-subset.min.css"
+)
+
+# English is the default, at the site root; every other language lives in /<code>/
+LANGS = ("en", "ko")
+LANG_NAMES = {"en": "English", "ko": "한국어"}
+LOCALES = {"en": "en_US", "ko": "ko_KR"}
+# content.json fields that are never text to translate
+NOT_TEXT = {"src", "poster", "url", "slug", "ratio", "focus", "fit", "shape", "og", "accent",
+            "email", "phone", "type", "lang", "w", "h", "cols", "span", "colorControl"}
+
+LANG = "en"              # the language being built
+TR: dict[str, str] = {}  # English → that language, from content.<lang>.json
+
+
+def t(text: str) -> str:
+    """A label written here in build.py, in the language being built."""
+    return TR.get(text, text)
+
+
+def up() -> str:
+    """From a language's own root back to the site root, where assets/ lives."""
+    return "" if LANG == "en" else "../"
+
+
+def localized(src: str) -> str:
+    """The image's copy for the language being built (x/ko/01.webp next to x/01.webp), if there is one."""
+    if LANG != "en":
+        p = Path(src)
+        own = (p.parent / LANG / p.name).as_posix()
+        if (ROOT / own).exists():
+            return own
+    return src
+
+
+def translated(x, table: dict, missing: set, key: str | None = None):
+    """A copy of the content with each text swapped for its translation."""
+    if isinstance(x, dict):
+        return {k: v if k in NOT_TEXT or (key is None and k == "home") else translated(v, table, missing, k)
+                for k, v in x.items()}
+    if isinstance(x, list):
+        return [translated(v, table, missing, key) for v in x]
+    if isinstance(x, str):
+        if x not in table and re.search(r"[A-Za-z]", x):
+            missing.add(x)
+        return table.get(x, x)
+    return x
 
 
 def e(text) -> str:
@@ -98,16 +152,19 @@ def small_of(src: str) -> str | None:
 
 
 def media(item: dict, prefix: str, eager: bool = False, sizes: str = "100vw") -> str:
-    src = prefix + item["src"]
+    """prefix leads from the page to its language's root (the home page)."""
+    root = up() + prefix
+    own = localized(item["src"])
+    src = root + own
     alt = e(item.get("alt", ""))
     if src.lower().endswith(VIDEO_EXT):
-        poster = f' poster="{e(prefix + item["poster"])}"' if item.get("poster") else ""
+        poster = f' poster="{e(root + localized(item["poster"]))}"' if item.get("poster") else ""
         return f'<video muted loop playsinline preload="none" data-src="{e(src)}"{poster} aria-label="{alt}"></video>'
     load = 'loading="eager" fetchpriority="high"' if eager else 'loading="lazy"'
     attrs = f' width="{item["w"]}" height="{item["h"]}"' if item.get("w") and item.get("h") else ""
-    small = small_of(item["src"])
+    small = small_of(own)
     if small and item.get("w"):
-        attrs += f' srcset="{e(prefix + small)} 960w, {e(src)} {item["w"]}w" sizes="{sizes}"'
+        attrs += f' srcset="{e(root + small)} 960w, {e(src)} {item["w"]}w" sizes="{sizes}"'
     if item.get("focus"):
         attrs += f' style="object-position:{e(item["focus"])}"'
     return f'<img src="{e(src)}" alt="{alt}"{attrs} {load} decoding="async">'
@@ -199,13 +256,31 @@ def topbar(left: str, center: str, right: str) -> str:
     return f'<header class="topbar">{left}<span>{center}</span>{right}</header>'
 
 
-def nav(c: dict, profile_href: str, contact_href: str = "#contact", current: str = "") -> str:
-    """Right side of the top bar: a Profile link and a solid Contact button."""
+def page_hrefs(prefix: str, path: str) -> dict[str, str]:
+    """The same page in each language. path is the page's place under a language root, e.g. projects/x/."""
+    root = up() + prefix
+    return {code: (root + ("" if code == "en" else code + "/") + path) or "./" for code in LANGS}
+
+
+def lang_switch(hrefs: dict[str, str]) -> str:
+    """KO / EN: links to this page in the other language."""
+    links = []
+    for code in ("ko", "en"):
+        here = ' aria-current="true"' if code == LANG else ""
+        links.append(
+            f'<a href="{e(hrefs[code])}" hreflang="{code}" lang="{code}" aria-label="{e(LANG_NAMES[code])}"{here}>'
+            f"{code.upper()}</a>"
+        )
+    return f'<div class="lang" role="group" aria-label="{e(t("Language"))}">{"<i>/</i>".join(links)}</div>'
+
+
+def nav(c: dict, profile_href: str, switch: str, contact_href: str = "#contact", current: str = "") -> str:
+    """Right side of the top bar: the language switch, a Profile link and a solid Contact button."""
     h = c["header"]
     here = ' aria-current="page"' if current == "profile" else ""
     return (
-        f'<nav class="topbar__nav" aria-label="Site"><a class="topbar__link" href="{e(profile_href)}"{here}>'
-        f'{e(h.get("profile", "Profile"))}</a>'
+        f'<nav class="topbar__nav" aria-label="{e(t("Site"))}">{switch}'
+        f'<a class="topbar__link" href="{e(profile_href)}"{here}>{e(h.get("profile", "Profile"))}</a>'
         f'<a class="btn-cta" href="{e(h.get("rightUrl", contact_href))}">{e(h["right"])}{ARROW}</a></nav>'
     )
 
@@ -231,20 +306,29 @@ def contact(c: dict) -> str:
 
 def document(*, title: str, description: str, accent: str, body: str, prefix: str, site: dict,
              path: str = "", css: str, image: str | None = None, page: str = "project") -> str:
-    url = site.get("url", "").rstrip("/") + "/" + path if site.get("url") else ""
+    """path is the page's place under its language root; prefix leads from the page to that root."""
+    site_root = site.get("url", "").rstrip("/") + "/" if site.get("url") else ""
+    home_of = {code: site_root + ("" if code == "en" else code + "/") for code in LANGS}
+    url = home_of[LANG] + path if site_root else ""
     og = [
         f'<meta property="og:type" content="website">',
         f'<meta property="og:title" content="{e(title)}">',
         f'<meta property="og:description" content="{e(description)}">',
+        f'<meta property="og:locale" content="{LOCALES[LANG]}">',
         f'<meta name="twitter:card" content="summary_large_image">',
     ]
     if url:
         og.append(f'<meta property="og:url" content="{e(url)}">')
         og.append(f'<link rel="canonical" href="{e(url)}">')
+        if page != "404":
+            og += [f'<link rel="alternate" hreflang="{code}" href="{e(home_of[code] + path)}">' for code in LANGS]
+            og.append(f'<link rel="alternate" hreflang="x-default" href="{e(home_of["en"] + path)}">')
     # link previews need a raster image: a project's own cover when it is a photo,
     # otherwise the shared card made by tools/make_og.py
     if not image or image.lower().endswith((".svg",) + VIDEO_EXT):
         image = OG_IMAGE if (ROOT / OG_IMAGE).exists() else None
+    elif image != OG_IMAGE:
+        image = localized(image)
     if image and site.get("url"):
         og.append(f'<meta property="og:image" content="{e(site["url"].rstrip("/") + "/" + image)}">')
         if image == OG_IMAGE:
@@ -255,8 +339,17 @@ def document(*, title: str, description: str, accent: str, body: str, prefix: st
     tune = f' data-tune="{e(site_accent)}"' if site.get("colorControl") else ""
     # pages in the site colour follow the colour controller; a project with its own colour keeps it
     own = "" if accent.lower() == site_accent.lower() else f' style="--accent:{e(accent)}"'
+    lang = site.get("lang", "en") if LANG == "en" else LANG
+    fonts = [FONTS] + ([PRETENDARD] if LANG == "ko" else [])
+    font_links = "".join(
+        f'<link rel="preload" as="style" href="{f}" onload="this.onload=null;this.rel=\'stylesheet\'">'
+        f'<noscript><link rel="stylesheet" href="{f}"></noscript>' for f in fonts
+    )
+    if LANG == "ko":
+        font_links = '<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>' + font_links
+    assets = (prefix if page == "404" else up() + prefix) + "assets/"
     return f"""<!doctype html>
-<html lang="{e(site.get('lang', 'en'))}" data-page="{page}" style="--accent:{e(site_accent)}"{tune}>
+<html lang="{e(lang)}" data-page="{page}" style="--accent:{e(site_accent)}"{tune}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -264,14 +357,13 @@ def document(*, title: str, description: str, accent: str, body: str, prefix: st
 <meta name="description" content="{e(description)}">
 <meta name="theme-color" content="{e(accent)}">
 {''.join(og)}
-<link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{assets}favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="{FONTS}" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="{FONTS}"></noscript>
+{font_links}
 <style>{css}</style>
 <script>{HEAD_SCRIPT}</script>
-<script src="{prefix}assets/main.js" defer></script>
+<script src="{assets}main.js" defer></script>
 </head>
 <body>
 <div class="page"{own}>
@@ -286,7 +378,8 @@ def build_home(c: dict, css: str) -> str:
     site, prefix = c["site"], ""
     projects = {p["slug"]: p for p in c["projects"]}
     h = c["header"]
-    bar = topbar(f'<span>{e(h["left"])}</span>', e(h["center"]), nav(c, "profile/"))
+    bar = topbar(f'<span>{e(h["left"])}</span>', e(h["center"]),
+                 nav(c, "profile/", lang_switch(page_hrefs(prefix, ""))))
     sub_lines = c["hero"]["subtitle"]
     sub = "<br>".join(f"<span data-line>{e(s)}</span>" for s in sub_lines)
     hero = (
@@ -315,7 +408,8 @@ def build_home(c: dict, css: str) -> str:
             rows.append(
                 f'<div class="row row--single">{card(projects[row["item"]], row["ratio"], prefix, intro=(i == 0), single=True)}</div>'
             )
-    body = f'{bar}<main>{hero}<section class="works" aria-label="Selected work">{"".join(rows)}</section></main>{contact(c["contact"])}'
+    body = (f'{bar}<main>{hero}<section class="works" aria-label="{e(t("Selected work"))}">{"".join(rows)}</section>'
+            f'</main>{contact(c["contact"])}')
     return document(
         title=site["title"], description=site["description"], accent=site["accent"], body=body,
         prefix=prefix, site=site, css=css, page="home",
@@ -328,8 +422,9 @@ def build_project(c: dict, idx: int, css: str) -> str:
     p = c["projects"][idx]
     total = len(c["projects"])
     h = c["header"]
+    path = f'projects/{p["slug"]}/'
     bar = topbar(f'<a href="{prefix}">{e(c["hero"]["name"])}</a>', f"{idx + 1:02d}/{total:02d}",
-                 nav(c, f"{prefix}profile/"))
+                 nav(c, f"{prefix}profile/", lang_switch(page_hrefs(prefix, path))))
     h_item = p.get("hero") or p["cover"]
     ratio = h_item.get("ratio")
     natural = ratio == "natural"
@@ -350,17 +445,17 @@ def build_project(c: dict, idx: int, css: str) -> str:
         f'<span class="pill pill--tag">{e(tag)}</span></div></div></section>'
     )
     meta_rows = p.get("meta") or [
-        ("Client", p.get("client")), ("Year", p.get("year")),
-        ("Deliverables", "\n".join(p.get("deliverables", []))), ("Role", p.get("role")),
+        (t("Client"), p.get("client")), (t("Year"), p.get("year")),
+        (t("Deliverables"), "\n".join(p.get("deliverables", []))), (t("Role"), p.get("role")),
     ]
     meta = "".join(
         f"<div><dt>{e(k)}</dt><dd>{e(v).replace(chr(10), '<br>')}</dd></div>" for k, v in meta_rows if v
     )
     info = (
-        f'<section class="p-info"><div class="overview" data-reveal><p class="overview__label">Overview</p>'
+        f'<section class="p-info"><div class="overview" data-reveal><p class="overview__label">{e(t("Overview"))}</p>'
         f'<p class="overview__text words">{words(p["overview"])}</p></div>'
         f'<div class="meta" data-reveal><dl>{meta}</dl>'
-        f'<a class="meta__back u-line" href="{prefix}">↳ All projects</a></div></section>'
+        f'<a class="meta__back u-line" href="{prefix}">{e(t("↳ All projects"))}</a></div></section>'
     )
     chapters = p.get("chapters", [])
     works = "".join(chapter(ch, prefix, k + 1, len(chapters)) for k, ch in enumerate(chapters))
@@ -373,8 +468,12 @@ def build_project(c: dict, idx: int, css: str) -> str:
     others = [o for o in c["projects"] if o["slug"] != p["slug"]]
     def preview(o: dict) -> str:
         cov = o["cover"]
-        src = cov.get("poster") if cov["src"].lower().endswith(VIDEO_EXT) else (small_of(cov["src"]) or cov["src"])
-        return f'<img src="{e(prefix + src)}" alt="" loading="lazy" decoding="async">' if src else "<i></i>"
+        if cov["src"].lower().endswith(VIDEO_EXT):
+            src = localized(cov["poster"]) if cov.get("poster") else None
+        else:
+            own = localized(cov["src"])
+            src = small_of(own) or own
+        return f'<img src="{e(up() + prefix + src)}" alt="" loading="lazy" decoding="async">' if src else "<i></i>"
 
     # one child per list row, in the same order, so hover index lines up
     previews = "".join(preview(o) for o in others)
@@ -384,7 +483,7 @@ def build_project(c: dict, idx: int, css: str) -> str:
     )
     other = (
         f'<section class="others" data-reveal><div class="others__preview" aria-hidden="true">{previews}</div>'
-        f'<div><h2 class="others__label">Other projects</h2><ul>{rows}</ul></div></section>'
+        f'<div><h2 class="others__label">{e(t("Other projects"))}</h2><ul>{rows}</ul></div></section>'
     )
     body = (
         f'{bar}<main>{hero}{info}{works}{f'<section class="p-gallery">{gallery}</section>' if gallery else ""}{other}</main>'
@@ -393,7 +492,7 @@ def build_project(c: dict, idx: int, css: str) -> str:
     return document(
         title=f'{p["title"]} — {c["hero"]["name"]}', description=p["overview"][:160],
         accent=p.get("accent", site["accent"]), body=body, prefix=prefix, site=site, css=css,
-        path=f'projects/{p["slug"]}/', image=p.get("og"),
+        path=path, image=p.get("og"),
     )
 
 
@@ -402,11 +501,12 @@ def build_profile(c: dict, css: str) -> str:
     site, prefix = c["site"], "../"
     pf = c["profile"]
     name = c["hero"]["name"]
-    bar = topbar(f'<a href="{prefix}">{e(name)}</a>', e(c["header"]["center"]), nav(c, "./", current="profile"))
+    bar = topbar(f'<a href="{prefix}">{e(name)}</a>', e(c["header"]["center"]),
+                 nav(c, "./", lang_switch(page_hrefs(prefix, "profile/")), current="profile"))
     titles = {p["slug"]: p["title"] for p in c["projects"]}
 
     role = " + ".join(f"<span>({e(r.strip())})</span>" for r in pf["role"].split("+"))
-    based = dict(pf.get("facts", [])).get("Based in", "")
+    based = dict(pf.get("facts", [])).get(t("Based in"), "")
     intro = (
         f'<section class="pf-intro is-intro"><p class="pf-eyebrow"><span>({e(pf.get("title", "Profile"))})</span>'
         f'<span>{e(based)}</span></p><h1 class="pf-name">{e(name)}</h1><p class="pf-role">{role}</p></section>'
@@ -414,10 +514,11 @@ def build_profile(c: dict, css: str) -> str:
 
     facts = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in pf.get("facts", []))
     summary = (
-        f'<section class="p-info pf-summary"><div class="overview" data-reveal><p class="overview__label">Summary</p>'
+        f'<section class="p-info pf-summary"><div class="overview" data-reveal>'
+        f'<p class="overview__label">{e(t("Summary"))}</p>'
         f'<p class="overview__text words">{words(pf["summary"])}</p></div>'
         f'<div class="meta" data-reveal><dl>{facts}</dl>'
-        f'<a class="meta__back u-line" href="{prefix}">↳ Selected work</a></div></section>'
+        f'<a class="meta__back u-line" href="{prefix}">{e(t("↳ Selected work"))}</a></div></section>'
     )
 
     stats = "".join(
@@ -425,7 +526,7 @@ def build_profile(c: dict, css: str) -> str:
         f'<p class="pf-stat__value">{e(st["value"])}</p><p class="pf-stat__label">{e(st["label"])}</p></div>'
         for i, st in enumerate(pf.get("stats", []))
     )
-    stats = f'<section class="pf-stats" aria-label="Highlights">{stats}</section>' if stats else ""
+    stats = f'<section class="pf-stats" aria-label="{e(t("Highlights"))}">{stats}</section>' if stats else ""
 
     ex = pf["experience"]
     items = ""
@@ -446,7 +547,7 @@ def build_profile(c: dict, css: str) -> str:
         )
     experience = (
         f'<section class="chapter pf-exp" aria-labelledby="pf-exp"><div class="chapter__text" data-reveal>'
-        f'<p class="chapter__eyebrow">Experience</p>'
+        f'<p class="chapter__eyebrow">{e(t("Experience"))}</p>'
         f'<h2 class="pf-exp__company" id="pf-exp">{e(ex["company"])}</h2>'
         f'<p class="pf-exp__role">{e(ex["role"])}</p>'
         f'<p class="chapter__role">{e(ex["period"])}<br>{e(ex.get("place", ""))}</p>'
@@ -466,14 +567,18 @@ def build_profile(c: dict, css: str) -> str:
         f'<p class="pf-row__date">{e(a["date"])}</p></li>' for a in pf.get("education", [])
     )
     langs = "".join(f'<li><span>{e(k)}</span><span>{e(v)}</span></li>' for k, v in pf.get("languages", []))
+    def card_of(label: str, inner: str, half: bool = False) -> str:
+        cls = "pf-card pf-card--half" if half else "pf-card"
+        return f'<div class="{cls}" data-reveal><h2 class="pf-card__label">{e(t(label))}</h2>{inner}</div>'
+
     caps = (
-        f'<section class="pf-caps" aria-label="Skills, awards and education">'
-        f'<div class="pf-card pf-card--half" data-reveal><h2 class="pf-card__label">Skills</h2><ul class="pf-tags">{tags(pf.get("skills", []))}</ul></div>'
-        f'<div class="pf-card pf-card--half" data-reveal><h2 class="pf-card__label">Software</h2><ul class="pf-tags">{tags(pf.get("software", []))}</ul></div>'
-        f'<div class="pf-card pf-card--half" data-reveal><h2 class="pf-card__label">Awards</h2><ul class="pf-rows">{awards}</ul></div>'
-        f'<div class="pf-card" data-reveal><h2 class="pf-card__label">Education</h2><ul class="pf-rows">{edu}</ul></div>'
-        f'<div class="pf-card" data-reveal><h2 class="pf-card__label">Languages</h2><ul class="pf-langs">{langs}</ul></div>'
-        f'</section>'
+        f'<section class="pf-caps" aria-label="{e(t("Skills, awards and education"))}">'
+        + card_of("Skills", f'<ul class="pf-tags">{tags(pf.get("skills", []))}</ul>', half=True)
+        + card_of("Software", f'<ul class="pf-tags">{tags(pf.get("software", []))}</ul>', half=True)
+        + card_of("Awards", f'<ul class="pf-rows">{awards}</ul>', half=True)
+        + card_of("Education", f'<ul class="pf-rows">{edu}</ul>')
+        + card_of("Languages", f'<ul class="pf-langs">{langs}</ul>')
+        + "</section>"
     )
     body = f'{bar}<main class="pf">{intro}{summary}{stats}<div class="chapters">{experience}</div>{caps}</main>{contact(c["contact"])}'
     return document(
@@ -486,8 +591,9 @@ def build_404(c: dict, css: str) -> str:
     site = c["site"]
     # GitHub Pages serves 404.html from any depth, so use absolute-from-site links via <base>-free root URL
     home = site.get("url") or "/"
+    root = home.rstrip("/") + "/"
     bar = topbar(f'<a href="{e(home)}">{e(c["hero"]["name"])}</a>', "404",
-                 nav(c, home.rstrip("/") + "/profile/", home.rstrip("/") + "/#contact"))
+                 nav(c, root + "profile/", lang_switch({"en": root, "ko": root + "ko/"}), root + "#contact"))
     body = (
         f'{bar}<main class="notfound"><h1>This page wandered off.</h1>'
         f'<a class="u-line" href="{e(home)}">↳ Back to the portfolio</a></main>'
@@ -496,6 +602,20 @@ def build_404(c: dict, css: str) -> str:
                    accent=site["accent"], body=body, prefix=home if home != "/" else "/", site=site, css=css,
                    page="404")
     return doc
+
+
+def write_pages(c: dict, css: str, out_dir: Path) -> int:
+    """One language's pages: home, a page per project and the profile."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "index.html").write_text(build_home(c, css), encoding="utf-8")
+    for i, p in enumerate(c["projects"]):
+        out = out_dir / "projects" / p["slug"] / "index.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(build_project(c, i, css), encoding="utf-8")
+    if c.get("profile"):
+        (out_dir / "profile").mkdir(exist_ok=True)
+        (out_dir / "profile" / "index.html").write_text(build_profile(c, css), encoding="utf-8")
+    return 1 + len(c["projects"]) + bool(c.get("profile"))
 
 
 def main():
@@ -515,20 +635,28 @@ def main():
         shutil.copytree(item, dest) if item.is_dir() else shutil.copy2(item, dest)
     (DIST / "assets" / "main.js").write_text(js, encoding="utf-8")
 
-    (DIST / "index.html").write_text(build_home(content, css), encoding="utf-8")
-    for i, p in enumerate(content["projects"]):
-        out = DIST / "projects" / p["slug"] / "index.html"
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(build_project(content, i, css), encoding="utf-8")
-    if content.get("profile"):
-        (DIST / "profile").mkdir(exist_ok=True)
-        (DIST / "profile" / "index.html").write_text(build_profile(content, css), encoding="utf-8")
+    global LANG, TR
+    pages = 0
+    for code in LANGS:
+        LANG, TR = code, {}
+        c, out_dir = content, DIST
+        if code != "en":
+            path = ROOT / f"content.{code}.json"
+            if not path.exists():
+                continue
+            TR = {k: v for k, v in json.loads(path.read_text(encoding="utf-8")).items() if not k.startswith("//")}
+            missing: set[str] = set()
+            c, out_dir = translated(content, TR, missing), DIST / code
+            if missing:
+                shown = "; ".join(sorted(missing)[:5])
+                print(f"{code}: {len(missing)} text(s) have no entry in {path.name} and stay in English: {shown}")
+        pages += write_pages(c, css, out_dir)
+    LANG, TR = "en", {}
     (DIST / "404.html").write_text(build_404(content, css), encoding="utf-8")
     (DIST / ".nojekyll").write_text("", encoding="utf-8")
 
-    pages = 2 + len(content["projects"]) + bool(content.get("profile"))
     size = (DIST / "index.html").stat().st_size
-    print(f"built {pages} pages into dist/ (index.html {size / 1024:.1f} KB, main.js {len(js) / 1024:.1f} KB)")
+    print(f"built {pages + 1} pages into dist/ (index.html {size / 1024:.1f} KB, main.js {len(js) / 1024:.1f} KB)")
 
     if "--serve" in sys.argv:
         import functools

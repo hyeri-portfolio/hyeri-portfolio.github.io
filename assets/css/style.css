@@ -11,8 +11,8 @@
   --pad: 48px;
   --gap: 48px;
   --radius: 8px;
-  --sans: "DM Sans", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Malgun Gothic", monospace;
+  --sans: "DM Sans", "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Pretendard Variable", "Pretendard", "Malgun Gothic", monospace;
   --ease: cubic-bezier(.22, 1, .36, 1);
   --ease-io: cubic-bezier(.65, 0, .35, 1);
 }
@@ -37,6 +37,11 @@ video,
 svg { display: block; max-width: 100%; }
 
 a { color: inherit; }
+
+/* Korean pages: break lines between words, never inside one. DM Mono's space is
+   as wide as a letter, which leaves gaps between Hangul words: tighten it. */
+:root { --mono-space: normal; }
+:lang(ko) { --mono-space: -.25em; word-break: keep-all; overflow-wrap: break-word; }
 
 ::selection { background: var(--accent); color: #fff; }
 
@@ -91,7 +96,7 @@ a { color: inherit; }
   flex-direction: column;
   align-items: flex-end;
   gap: 8px;
-  font: 500 12px/1 var(--mono);
+  font: 500 12px/1 var(--mono); word-spacing: var(--mono-space);
   letter-spacing: .02em;
   text-transform: uppercase;
   color: #fff;
@@ -223,7 +228,7 @@ a { color: inherit; }
   align-items: center;
   gap: 16px;
   padding-top: 23px;
-  font: 500 12px/1.2 var(--mono);
+  font: 500 12px/1.2 var(--mono); word-spacing: var(--mono-space);
   letter-spacing: .06em;
   text-transform: uppercase;
   color: var(--accent);
@@ -254,6 +259,14 @@ a { color: inherit; }
 .topbar .btn-cta:hover { text-decoration: none; background: var(--ink); }
 .btn-cta:hover svg { transform: translate(2px, -2px); }
 
+/* KO / EN: the language in use at full strength, the other one dimmed */
+.lang { display: inline-flex; align-items: center; gap: 6px; }
+.lang i { font-style: normal; opacity: .35; }
+.lang a { opacity: .45; transition: opacity .25s ease; }
+.lang a:hover,
+.lang a[aria-current] { opacity: 1; }
+.topbar .lang a:hover { text-decoration: none; }
+
 /* --------------------------------------------------------------------------
    Hero / logotype
    -------------------------------------------------------------------------- */
@@ -267,7 +280,7 @@ a { color: inherit; }
 .hero__sub {
   margin: 80px 0 0;
   text-align: center;
-  font: 500 20px/24px var(--mono);
+  font: 500 20px/24px var(--mono); word-spacing: var(--mono-space);
   letter-spacing: -.01em;
   text-transform: uppercase;
   color: var(--accent);
@@ -353,7 +366,7 @@ a { color: inherit; }
   height: 40px;
   padding: 0 14px;
   border-radius: 40px;
-  font: 500 16px/1 var(--mono);
+  font: 500 16px/1 var(--mono); word-spacing: var(--mono-space);
   letter-spacing: -.01em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -420,7 +433,7 @@ a { color: inherit; }
 
 .about__lists h2 {
   margin: 0 0 14px;
-  font: 500 16px/1.2 var(--mono);
+  font: 500 16px/1.2 var(--mono); word-spacing: var(--mono-space);
   letter-spacing: -.01em;
   text-transform: uppercase;
 }
@@ -466,7 +479,7 @@ a { color: inherit; }
   margin: 0;
   padding: 0;
   list-style: none;
-  font: 500 16px/1.2 var(--mono);
+  font: 500 16px/1.2 var(--mono); word-spacing: var(--mono-space);
   letter-spacing: -.01em;
 }
 
@@ -529,7 +542,7 @@ a { color: inherit; }
 .meta dt,
 .others__label {
   margin: 0 0 8px;
-  font: 500 16px/1.2 var(--mono);
+  font: 500 16px/1.2 var(--mono); word-spacing: var(--mono-space);
   letter-spacing: -.01em;
 }
 
@@ -539,13 +552,13 @@ a { color: inherit; }
 
 .meta dd {
   margin: 0;
-  font: 500 16px/1.25 var(--mono);
+  font: 500 16px/1.25 var(--mono); word-spacing: var(--mono-space);
   letter-spacing: -.01em;
   text-transform: uppercase;
 }
 
 .meta__back {
-  font: 500 16px/1.2 var(--mono);
+  font: 500 16px/1.2 var(--mono); word-spacing: var(--mono-space);
   letter-spacing: -.01em;
   text-transform: uppercase;
   justify-self: start;
@@ -590,7 +603,7 @@ a { color: inherit; }
 .chapter__role,
 .chapter figcaption {
   margin: 0;
-  font: 500 14px/1.3 var(--mono);
+  font: 500 14px/1.3 var(--mono); word-spacing: var(--mono-space);
   letter-spacing: -.01em;
   text-transform: uppercase;
 }
@@ -678,7 +691,7 @@ a { color: inherit; }
   display: grid;
   grid-template-columns: 258px 1fr;
   padding: 3px 0;
-  font: 500 16px/1.2 var(--mono);
+  font: 500 16px/1.2 var(--mono); word-spacing: var(--mono-space);
   letter-spacing: -.01em;
   text-transform: uppercase;
   text-decoration: none;
@@ -692,7 +705,7 @@ a { color: inherit; }
 /* 404 */
 .notfound { padding: 160px 0 120px; text-align: center; color: var(--accent); }
 .notfound h1 { margin: 0 0 24px; font: 500 48px/1.1 var(--sans); letter-spacing: -.04em; }
-.notfound a { font: 500 16px/1.2 var(--mono); text-transform: uppercase; }
+.notfound a { font: 500 16px/1.2 var(--mono); word-spacing: var(--mono-space); text-transform: uppercase; }
 
 /* --------------------------------------------------------------------------
    Profile page
@@ -703,7 +716,7 @@ a { color: inherit; }
 .pf-eyebrow,
 .pf-role {
   margin: 0;
-  font: 500 16px/1.2 var(--mono);
+  font: 500 16px/1.2 var(--mono); word-spacing: var(--mono-space);
   letter-spacing: -.01em;
   text-transform: uppercase;
 }
@@ -748,7 +761,7 @@ a { color: inherit; }
 .pf-job__period,
 .pf-row__date {
   margin: 0;
-  font: 500 14px/1.3 var(--mono);
+  font: 500 14px/1.3 var(--mono); word-spacing: var(--mono-space);
   letter-spacing: -.01em;
   text-transform: uppercase;
 }
@@ -849,7 +862,7 @@ a { color: inherit; }
 
 .pf-langs li:first-child { padding-top: 0; }
 .pf-langs li:last-child { border-bottom: 0; }
-.pf-langs span:last-child { font: 500 14px/1.3 var(--mono); letter-spacing: -.01em; text-transform: uppercase; opacity: .6; }
+.pf-langs span:last-child { font: 500 14px/1.3 var(--mono); word-spacing: var(--mono-space); letter-spacing: -.01em; text-transform: uppercase; opacity: .6; }
 
 /* --------------------------------------------------------------------------
    Motion (only when JS is on and the visitor has not asked for less motion)
@@ -1045,4 +1058,10 @@ a { color: inherit; }
   .pf-rows li { grid-template-columns: 1fr; }
   .pf-row__date { grid-column: 1; grid-row: auto; }
   .pf-row__title, .pf-langs li { font-size: 19px; }
+}
+
+/* small phones: the home tagline would wrap beside KO / EN, and the hero subtitle repeats it */
+@media (max-width: 479px) {
+  .topbar > span:first-child { display: none; }
+  .topbar > span:first-child ~ :last-child { grid-column: 1 / -1; }
 }
